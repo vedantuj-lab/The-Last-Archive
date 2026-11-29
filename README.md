@@ -4,7 +4,47 @@
 
 A browser-based third-person 3D cyber-archaeology adventure game built with **React**, **TypeScript**, **Three.js**, **React Three Fiber**, **Drei**, **Tailwind CSS**, and **Vite**.
 
-## Story & Gameplay Loop
+## Special Mechanism – The Memory Domino Protocol (OUT OF BOUNDS Hackathon)
+
+**Chosen Challenge**: **PATH A – THE DOMINO PROTOCOL**  
+**Special Mechanism Name**: **THE MEMORY DOMINO PROTOCOL**  
+**Tagline**: *One Memory Restored. A Thousand Consequences Awakened.*
+
+### Rationale & Core Concept
+In *The Last Archive*, recovered digital relics are not isolated collectibles—they are interconnected memory nodes. Interacting with any of the 5 historical relics triggers **The Memory Domino Protocol**, requiring the player to make a strategic commitment decision:
+- **PRESERVE MEMORY**: Re-integrates the historical fragment into the public index.
+- **QUARANTINE MEMORY**: Isolates the corrupted data block inside security vaults.
+
+### Deterministic 5-System Chain Reaction
+Each decision triggers a deterministic, state-driven 5-system cascade:
+
+1. **Relic & Inventory System**: Records decision (`preserved` vs `quarantined`), prevents duplicate collection, updates Relic Journal & Domino History log.
+2. **Environment & Corruption System**: Recalculates `archiveStability` (0–100%) and `corruptionLevel` (0–100%). Dynamically updates environmental lighting, red corruption energy shards, and Memory Resonance status (`Stable` / `Unstable` / `Critical`).
+3. **Access & Mission System**: Unlocks sector shortcuts & corridor passages, updates active mission objectives.
+4. **Investigation & Evidence System**: Unlocks decision-specific evidence records, flags audit contradictions.
+5. **Puzzle & Truth Engine System**: Unlocks decision-specific puzzle clues and dynamically shifts evidence weights for Theory A vs Theory B in the Truth Engine.
+
+### Context-Dependent Outcomes
+The consequences of committing a memory depend deterministically on current **Archive Stability**:
+- **High Stability (>= 50%)**:
+  - *PRESERVE*: +15 stability, -10 corruption, unlocks clean shortcuts and pristine historical clues.
+  - *QUARANTINE*: +20 stability, locks corrupt sub-nodes, unlocks security audit logs.
+- **Low Stability (< 50%)**:
+  - *PRESERVE*: -15 stability, +15 corruption (power overload), alters corridor conditions, unlocks emergency override evidence.
+  - *QUARANTINE*: +10 stability, -15 corruption (safely purges corrupted memory blocks), opens backup containment doors.
+
+### Judge Demonstration Guide
+1. **Start in Forgotten Forum**: Observe initial Archive Stability (60%) and Corruption Level (35%) in the HUD Memory Resonance status pill.
+2. **Discover Forgotten Thread Relic**: Press `E` to inspect.
+3. **Choose PRESERVE MEMORY or QUARANTINE MEMORY**: Observe the 5-system domino cascade toast summary.
+4. **Observe Environment Shift**: Observe stability & corruption metrics update live in the HUD and sector lighting.
+5. **Open Relic Journal (`J`) & Mission Tracker (`M`)**: Inspect recorded decision and unlocked shortcuts.
+6. **Reach Truth Engine**: Observe how earlier preservation vs quarantine decisions shifted evidence weights for Theory A vs Theory B.
+7. **Refresh Browser**: All domino state variables persist across refreshes via `localStorage`.
+
+---
+
+## Game Overview & Story
 
 Set in 2098 after **The Great Erasure**, you play as **The Last Archivist**, exploring the abandoned digital ruins of **Forum Kingdom**:
 
