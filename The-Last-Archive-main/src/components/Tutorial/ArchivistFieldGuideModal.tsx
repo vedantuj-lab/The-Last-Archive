@@ -20,17 +20,39 @@ interface FieldGuideChapter {
 const FIELD_GUIDE_CHAPTERS: FieldGuideChapter[] = [
   {
     id: 1,
-    title: 'CHAPTER 1 – THE STORY',
-    subtitle: 'The Great Erasure of 2098',
+    title: 'CHAPTER 1 – ABOUT THE GAME',
+    subtitle: 'The Last Archive Overview',
     content: [
-      'In the year 2098, a catastrophic cyber-event known as The Great Erasure wiped 94.6% of humanity’s digital history in 19 seconds.',
-      'Entire virtual civilizations, forum communities, and collective memories vanished into silent corrupted code.',
-      'You are The Last Archivist. Equipped with quantum scanner gear, you descend into the ruins of Forum Kingdom to recover lost relics, investigate the cause of the wipe, and restore the lost digital world.',
+      'The Last Archive is a browser-based 3D cyber-archaeology adventure game built with React, TypeScript, Three.js, React Three Fiber, Drei, and Tailwind CSS.',
+      'Set in 2098 following the Great Erasure, you play as The Last Archivist exploring the forgotten digital ruins of Forum Kingdom.',
+      'Every lost world has a story. Every recovered memory reveals humanity’s vanished history.',
     ],
   },
   {
     id: 2,
-    title: 'CHAPTER 2 – GAME OBJECTIVES',
+    title: 'CHAPTER 2 – STORY & WORLD',
+    subtitle: 'The Great Erasure of 2098',
+    content: [
+      'In 2098, a catastrophic cyber-event known as The Great Erasure wiped 94.6% of humanity’s digital history in 19 seconds.',
+      'Entire virtual civilizations, forum communities, and collective memories vanished into silent corrupted code.',
+      'Equipped with quantum scanner gear, you descend into the ruins of Forum Kingdom to recover lost relics, investigate the cause of the wipe, and restore the lost digital world.',
+    ],
+  },
+  {
+    id: 3,
+    title: 'CHAPTER 3 – THE FIVE DISTRICTS',
+    subtitle: 'Architectural Sectors of Forum Kingdom',
+    content: [
+      '1. Forgotten Forum (Sector 1) — Central digital community plaza with message boards, notice monuments, and public square.',
+      '2. Member Gallery (Sector 2) — Glass exhibition halls and avatar memory displays.',
+      '3. Discussion Hall (Sector 3) — Communication towers and central auditorium stage.',
+      '4. Moderator Room (Sector 4) — Control vault, server racks, and security checkpoints.',
+      '5. Final Archive Sanctum (Sector 5) — Monumental citadel, grand columns, and restoration core.',
+    ],
+  },
+  {
+    id: 4,
+    title: 'CHAPTER 4 – GAME OBJECTIVES',
     subtitle: 'Restoring Forum Kingdom',
     content: [
       '1. Explore all 5 connected sectors via 3D roads, bridges, and corridors.',
@@ -41,11 +63,14 @@ const FIELD_GUIDE_CHAPTERS: FieldGuideChapter[] = [
     ],
   },
   {
-    id: 3,
-    title: 'CHAPTER 3 – CONTROLS',
+    id: 5,
+    title: 'CHAPTER 5 – KEYBOARD CONTROLS',
     subtitle: 'Locomotion & Interactions',
     content: [
-      'WASD / Arrow Keys — Move Archivist (Camera-Relative Direction)',
+      'W / Up Arrow — Move Forward (Camera-Relative Direction)',
+      'S / Down Arrow — Move Backward',
+      'A / Left Arrow — Move Left',
+      'D / Right Arrow — Move Right',
       'Shift — Run / Sprint (Increases movement speed)',
       'Space — Jump across gaps and elevated platforms',
       'Mouse Drag — Orbit 3D third-person camera angle',
@@ -56,8 +81,8 @@ const FIELD_GUIDE_CHAPTERS: FieldGuideChapter[] = [
     ],
   },
   {
-    id: 4,
-    title: 'CHAPTER 4 – EXPLORATION',
+    id: 6,
+    title: 'CHAPTER 6 – HOW TO EXPLORE',
     subtitle: 'Navigating the 3D Open World',
     content: [
       'Forum Kingdom is a continuous 3D open world with 5 connected sectors.',
@@ -67,52 +92,8 @@ const FIELD_GUIDE_CHAPTERS: FieldGuideChapter[] = [
     ],
   },
   {
-    id: 5,
-    title: 'CHAPTER 5 – RELICS',
-    subtitle: 'The 5 Recoverable Data Artifacts',
-    content: [
-      '1. Forgotten Thread (Sector 1) — Golden data ribbon containing early member charter signatures.',
-      '2. Broken Avatar (Sector 2) — Fractured holographic bust of Historian Mira_V.',
-      '3. Archived Conversation (Sector 3) — Crystalline diamond recording Debate Transcript #884.',
-      '4. Lost Moderator Log (Sector 4) — Armored server drive holding the 19-second database purge audit.',
-      '5. Final Community Post (Sector 5) — Radiant memory cube with the final archivist broadcast.',
-    ],
-  },
-  {
-    id: 6,
-    title: 'CHAPTER 6 – INVESTIGATION',
-    subtitle: 'Forensic Terminal Audits',
-    content: [
-      'Interact with glowing green and purple terminals to read archived memory logs.',
-      'Investigate records to discover contradictions between official sunset announcements and actual root purge timestamps.',
-      'Completing investigations awards Archive Points and unlocks evidence for the Truth Engine.',
-    ],
-  },
-  {
     id: 7,
-    title: 'CHAPTER 7 – MEMORY DOMINO PROTOCOL',
-    subtitle: 'Path A Strategic Choices',
-    content: [
-      'When inspecting relics, you must choose between PRESERVE MEMORY and QUARANTINE MEMORY.',
-      'PRESERVE: Re-integrates memory into public index. Strengthens stability if archive is safe, but may cause voltage surges if unstable.',
-      'QUARANTINE: Isolates memory in security vaults. Reduces corruption and unlocks emergency containment passages.',
-      'Decisions dynamically shift Archive Stability %, Corruption Level %, unlocked security gates, and Truth Engine evidence weights.',
-    ],
-  },
-  {
-    id: 8,
-    title: 'CHAPTER 8 – PUZZLES',
-    subtitle: 'Ciphers & Timeline Logic',
-    content: [
-      '1. Missing Knowledge — Fill missing historical keywords in community charter records.',
-      '2. Conflicting Records — Match conflicting timestamp logs to expose system overrides.',
-      '3. Encrypted Message — Decrypt Caesar cipher broadcasts using quantum shift keys.',
-      '4. Holographic Timeline — Reconstruct the 4 chronological phases of Forum Kingdom.',
-    ],
-  },
-  {
-    id: 9,
-    title: 'CHAPTER 9 – MISSIONS',
+    title: 'CHAPTER 7 – MISSIONS',
     subtitle: 'The 8 Sequential Main Missions',
     content: [
       'Mission 1: Awakening in the Ruins (Locate Forgotten Thread)',
@@ -126,13 +107,74 @@ const FIELD_GUIDE_CHAPTERS: FieldGuideChapter[] = [
     ],
   },
   {
-    id: 10,
-    title: 'CHAPTER 10 – SETTINGS & SAVING',
-    subtitle: 'System Configurations & Persistence',
+    id: 8,
+    title: 'CHAPTER 8 – RELICS',
+    subtitle: 'The 5 Recoverable Data Artifacts',
     content: [
-      'Game state auto-saves to local storage and individual player account profiles.',
-      'Saved data includes player position, collected relics, domino choices, stability %, corruption %, unlocked passages, and achievements.',
-      'Adjust Audio volumes, Graphics quality, Camera sensitivity, and Keybindings in Settings (`Esc`).',
+      '1. Forgotten Thread (Sector 1) — Golden data ribbon containing early member charter signatures.',
+      '2. Broken Avatar (Sector 2) — Fractured holographic bust of Historian Mira_V.',
+      '3. Archived Conversation (Sector 3) — Crystalline diamond recording Debate Transcript #884.',
+      '4. Lost Moderator Log (Sector 4) — Armored server drive holding the 19-second database purge audit.',
+      '5. Final Community Post (Sector 5) — Radiant memory cube with the final archivist broadcast.',
+    ],
+  },
+  {
+    id: 9,
+    title: 'CHAPTER 9 – INVESTIGATION & EVIDENCE',
+    subtitle: 'Forensic Terminal Audits',
+    content: [
+      'Interact with glowing green and purple terminals to read archived memory logs.',
+      'Investigate records to discover contradictions between official sunset announcements and actual root purge timestamps.',
+      'Completing investigations awards Archive Points and unlocks evidence for the Truth Engine.',
+    ],
+  },
+  {
+    id: 10,
+    title: 'CHAPTER 10 – MEMORY DOMINO PROTOCOL',
+    subtitle: 'Path A Cascade Architecture',
+    content: [
+      'The Memory Domino Protocol is the official special mechanism of The Last Archive.',
+      'When inspecting relics, you must choose between PRESERVE MEMORY and QUARANTINE MEMORY.',
+      'Every decision triggers a deterministic 5-system cascade affecting Inventory, Stability/Corruption %, Passages & Laser Gates, Evidence Records, and Truth Engine weights.',
+    ],
+  },
+  {
+    id: 11,
+    title: 'CHAPTER 11 – PRESERVE VS QUARANTINE',
+    subtitle: 'Context-Dependent Branching Decisions',
+    content: [
+      'PRESERVE: Re-integrates memory into public index. Strengthens stability if archive is safe, but may cause voltage surges if unstable.',
+      'QUARANTINE: Isolates memory in security vaults. Reduces corruption and unlocks emergency containment passages.',
+      'Decisions dynamically shift Archive Stability %, Corruption Level %, unlocked security gates, and Truth Engine evidence weights.',
+    ],
+  },
+  {
+    id: 12,
+    title: 'CHAPTER 12 – TRUTH ENGINE',
+    subtitle: 'Theory A vs Theory B Verdict',
+    content: [
+      'Theory A (Voluntary Sunset): Proposes members gradually abandoned the forum as new feeds arrived.',
+      'Theory B (Deliberate External Erasure): Proposes 94.6% of database tables were dropped via external override key in 19 seconds.',
+      'Evaluate your collected relic evidence and audit traces before submitting your verdict.',
+    ],
+  },
+  {
+    id: 13,
+    title: 'CHAPTER 13 – SAVING & PROGRESS',
+    subtitle: 'Account vs Guest Persistence Rules',
+    content: [
+      'ACCOUNT PLAYERS: Progress is saved permanently to your player profile. Resume your adventure anytime across sessions.',
+      'GUEST PLAYERS: Progress is temporary for the active session. Exiting guest mode completely deletes temporary save data so starting guest again begins a fresh game.',
+    ],
+  },
+  {
+    id: 14,
+    title: 'CHAPTER 14 – TIPS & STRATEGIES',
+    subtitle: 'Tactics for the Last Archivist',
+    content: [
+      '1. Check the radar minimap in the top-left HUD to track your position and active target beacons.',
+      '2. Use the Archive Assistant (Hints button in HUD) if you need contextual clues for any mission objective.',
+      '3. Revisit security gates after committing relic decisions to explore newly unlocked sector shortcuts.',
     ],
   },
 ];

@@ -3,6 +3,7 @@ import { GameProvider, useGame } from './systems/GameStore';
 import { ArchiveWorld } from './game/Scene/ArchiveWorld';
 import {
   ArchiveMapScreen,
+  AuthChoiceScreen,
   EndingSummaryScreen,
   IntroSequenceScreen,
   MainMenuScreen,
@@ -32,15 +33,35 @@ import { ArchivistDemoSimulationModal } from './components/Demo/ArchivistDemoSim
 import { specialMechanismRegistry } from './systems/SpecialMechanism';
 
 const ArchiveExperience: React.FC = () => {
-  const { state, activeModal, closeModal, updateSpecialMechanism } = useGame();
+  const { state, activeModal, openModal, closeModal, updateSpecialMechanism } = useGame();
   const [showLogo, setShowLogo] = useState(true);
+  const [showAuthChoice, setShowAuthChoice] = useState(false);
   const activePlugin = specialMechanismRegistry.getActive();
+
+  const handleLogoComplete = () => {
+    setShowLogo(false);
+    setShowAuthChoice(true);
+  };
+
+  const handleSelectAccount = () => {
+    setShowAuthChoice(false);
+    openModal({ type: 'auth' });
+  };
+
+  const handleSelectGuest = () => {
+    setShowAuthChoice(false);
+  };
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#060911]">
       {/* 1. Pure Logo Screen (When website opens, ONLY logo is visible) */}
       {showLogo ? (
-        <StudioLogoSequence onComplete={() => setShowLogo(false)} />
+        <StudioLogoSequence onComplete={handleLogoComplete} />
+      ) : showAuthChoice ? (
+        <AuthChoiceScreen
+          onSelectAccount={handleSelectAccount}
+          onSelectGuest={handleSelectGuest}
+        />
       ) : (
         <>
           {/* Persistent 3D World Canvas */}

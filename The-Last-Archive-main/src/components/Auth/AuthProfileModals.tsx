@@ -23,6 +23,7 @@ export interface PlayerAccount {
 }
 
 const ACCOUNT_KEY = 'the_last_archive_account_v1';
+const GUEST_SAVE_KEY = 'the_last_archive_save_v1_guest';
 
 export function getSavedAccount(): PlayerAccount | null {
   try {
@@ -44,6 +45,15 @@ export function saveAccount(account: PlayerAccount): void {
 export function clearAccount(): void {
   try {
     window.localStorage.removeItem(ACCOUNT_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function exitGuestSession(): void {
+  try {
+    window.localStorage.removeItem(GUEST_SAVE_KEY);
+    window.localStorage.removeItem('the_last_archive_save_v1');
   } catch {
     // Ignore storage errors
   }

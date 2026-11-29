@@ -17,46 +17,50 @@ import { useGame } from '../../systems/GameStore';
 import { getSavedAccount } from '../Auth/AuthProfileModals';
 
 export const StudioLogoSequence: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      onComplete();
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [onComplete]);
+
   return (
     <div
       onClick={onComplete}
       className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#040711] p-6 text-center cursor-pointer select-none overflow-hidden"
     >
-      {/* Pure Logo Screen — Ancient Digital Archive Gateway Logo */}
+      {/* Pure Logo Screen — The Forgotten Memory Emblem */}
       <div className="relative flex flex-col items-center max-w-lg">
-        {/* SVG Ancient Gateway with Glowing Golden Memory Crystal */}
+        {/* SVG Fractured Circular Archive Emblem with Golden Memory Crystal */}
         <div className="relative flex items-center justify-center mb-6">
-          <svg className="h-32 w-32 md:h-40 md:w-40 animate-pulse" viewBox="0 0 100 100">
+          <svg className="h-36 w-36 md:h-44 md:w-44 animate-pulse" viewBox="0 0 120 120">
             <defs>
-              <linearGradient id="gatewayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#22d3ee" />
-                <stop offset="50%" stopColor="#a855f7" />
+              <linearGradient id="emblemVioletCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#a855f7" />
+                <stop offset="50%" stopColor="#22d3ee" />
                 <stop offset="100%" stopColor="#f59e0b" />
               </linearGradient>
             </defs>
-            {/* Outer Gateway Arch */}
-            <path
-              d="M 20 80 L 20 40 A 30 30 0 0 1 80 40 L 80 80"
-              fill="none"
-              stroke="url(#gatewayGrad)"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-            {/* Inner Gateway Arch */}
-            <path
-              d="M 32 80 L 32 45 A 18 18 0 0 1 68 45 L 68 80"
-              fill="none"
-              stroke="#06b6d4"
-              strokeWidth="2.5"
-              strokeDasharray="4 2"
-            />
-            {/* Central Glowing Golden Memory Crystal */}
-            <polygon points="50,30 62,50 50,70 38,50" fill="#f59e0b" stroke="#fef08a" strokeWidth="1.5" />
+
+            {/* Three Fractured Outer Rings */}
+            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#emblemVioletCyan)" strokeWidth="3" strokeDasharray="28 8 16 6" />
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#22d3ee" strokeWidth="2" strokeDasharray="18 6 12 4" />
+            <circle cx="60" cy="60" r="32" fill="none" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="10 4 8 2" />
+
+            {/* Central Glowing Golden Memory Crystal Polygon */}
+            <polygon points="60,28 74,52 60,76 46,52" fill="#f59e0b" stroke="#fef08a" strokeWidth="2" />
+            <polygon points="60,36 68,52 60,68 52,52" fill="#fde047" opacity="0.85" />
+
+            {/* Floating Memory Particles */}
+            <circle cx="28" cy="32" r="1.5" fill="#22d3ee" />
+            <circle cx="92" cy="40" r="2" fill="#a855f7" />
+            <circle cx="34" cy="88" r="1.5" fill="#f59e0b" />
+            <circle cx="86" cy="84" r="2" fill="#22d3ee" />
           </svg>
         </div>
 
         {/* Title & Tagline */}
-        <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-widest text-white drop-shadow-lg">
+        <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-widest text-white drop-shadow-2xl">
           THE LAST ARCHIVE
         </h1>
         <p className="mt-2 font-mono text-xs tracking-[0.25em] text-amber-400 uppercase">
@@ -64,8 +68,71 @@ export const StudioLogoSequence: React.FC<{ onComplete: () => void }> = ({ onCom
         </p>
 
         <p className="mt-8 font-mono text-[10px] text-slate-500 animate-pulse">
-          [ CLICK ANYWHERE TO AUTHENTICATE ]
+          INITIALIZING FORGOTTEN MEMORY EMBLEM... [ CLICK TO SKIP ]
         </p>
+      </div>
+    </div>
+  );
+};
+
+export const AuthChoiceScreen: React.FC<{
+  onSelectAccount: () => void;
+  onSelectGuest: () => void;
+}> = ({ onSelectAccount, onSelectGuest }) => {
+  return (
+    <div className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-[#040711]/96 p-6 backdrop-blur-md">
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-cyan-500/40 bg-[#0a101d] p-8 shadow-2xl">
+        <div className="text-center border-b border-slate-800 pb-5">
+          <div className="font-mono text-xs uppercase text-cyan-400 tracking-widest">
+            Neural Link Authentication Protocol
+          </div>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white mt-1">
+            WELCOME, ARCHIVIST
+          </h2>
+          <p className="font-mono text-xs text-slate-300 mt-2">
+            How would you like to enter the Archive?
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {/* Account Option Card */}
+          <button
+            onClick={onSelectAccount}
+            className="flex flex-col justify-between rounded-2xl border border-cyan-500/40 bg-cyan-950/20 p-6 text-left transition-all hover:border-cyan-400 hover:bg-cyan-900/40"
+          >
+            <div>
+              <div className="flex items-center gap-2 text-sm font-bold text-cyan-300">
+                <User className="h-5 w-5 text-cyan-400" />
+                LOGIN WITH ACCOUNT
+              </div>
+              <p className="mt-3 font-mono text-xs leading-relaxed text-slate-300">
+                Save your progress permanently to your player profile. Resume your adventure anytime across devices.
+              </p>
+            </div>
+            <div className="mt-6 font-mono text-[10px] font-bold text-cyan-400 uppercase">
+              • Persistent Account Save
+            </div>
+          </button>
+
+          {/* Guest Option Card */}
+          <button
+            onClick={onSelectGuest}
+            className="flex flex-col justify-between rounded-2xl border border-amber-500/40 bg-amber-950/20 p-6 text-left transition-all hover:border-amber-400 hover:bg-amber-900/40"
+          >
+            <div>
+              <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
+                <Zap className="h-5 w-5 text-amber-400" />
+                CONTINUE AS GUEST
+              </div>
+              <p className="mt-3 font-mono text-xs leading-relaxed text-slate-300">
+                No registration required. Play immediately. Progress is temporary and will be deleted when session ends.
+              </p>
+            </div>
+            <div className="mt-6 font-mono text-[10px] font-bold text-amber-400 uppercase">
+              • Temporary Session • Deletes on Exit
+            </div>
+          </button>
+        </div>
       </div>
     </div>
   );
