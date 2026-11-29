@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run dev --prefix The-Last-Archive-main",
-    "build": "npm run build --prefix The-Last-Archive-main",
-    "preview": "npm run preview --prefix The-Last-Archive-main",
-    "clean": "npm run clean --prefix The-Last-Archive-main",
-    "lint": "npm run lint --prefix The-Last-Archive-main"
+    "dev": "cd The-Last-Archive-main && bun run dev",
+    "build": "cd The-Last-Archive-main && bun run build",
+    "preview": "cd The-Last-Archive-main && bun run preview",
+    "clean": "cd The-Last-Archive-main && bun run clean",
+    "lint": "cd The-Last-Archive-main && bun run lint"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
