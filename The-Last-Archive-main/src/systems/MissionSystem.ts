@@ -9,6 +9,8 @@ export interface MissionDef {
   completed: boolean;
   current: number;
   target: number;
+  spawnPoint: [number, number, number];
+  spawnYaw: number;
 }
 
 export function computeMissions(state: SaveGameState): MissionDef[] {
@@ -26,6 +28,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: state.screen === 'playing' || state.visitedLocations.length > 0 ? 'Entered' : 'Pending',
       current: state.visitedLocations.length > 0 ? 1 : 0,
       target: 1,
+      spawnPoint: [0, 0, 18],
+      spawnYaw: Math.PI,
     },
     {
       id: 'm2_lost_memories',
@@ -35,6 +39,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: `${visitedCount}/5 Sectors`,
       current: visitedCount,
       target: 5,
+      spawnPoint: [-22, 0, -8],
+      spawnYaw: Math.PI / 2,
     },
     {
       id: 'm3_forgotten_relics',
@@ -44,6 +50,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: `${relicCount}/5 Relics`,
       current: relicCount,
       target: 5,
+      spawnPoint: [22, 0, -8],
+      spawnYaw: -Math.PI / 2,
     },
     {
       id: 'm4_hidden_history',
@@ -53,6 +61,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: `${invCount}/3 Investigations`,
       current: invCount,
       target: 3,
+      spawnPoint: [-16, 0, -22],
+      spawnYaw: Math.PI / 4,
     },
     {
       id: 'm5_missing_truth',
@@ -62,6 +72,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: `${puzzleCount}/3 Puzzles`,
       current: puzzleCount,
       target: 3,
+      spawnPoint: [0, 0, -75],
+      spawnYaw: Math.PI,
     },
     {
       id: 'm6_reconstruct_history',
@@ -71,6 +83,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: state.timelineCompleted ? 'Reconstructed' : '0/1',
       current: state.timelineCompleted ? 1 : 0,
       target: 1,
+      spawnPoint: [0, 0, -75],
+      spawnYaw: Math.PI,
     },
     {
       id: 'm7_truth_engine',
@@ -80,6 +94,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: state.truthEngineChoice ? `Theory ${state.truthEngineChoice} Logged` : 'Pending',
       current: state.truthEngineChoice ? 1 : 0,
       target: 1,
+      spawnPoint: [0, 0, -75],
+      spawnYaw: Math.PI,
     },
     {
       id: 'm8_restore_kingdom',
@@ -89,6 +105,8 @@ export function computeMissions(state: SaveGameState): MissionDef[] {
       progressText: state.forumRestored ? 'Restored' : 'Pending',
       current: state.forumRestored ? 1 : 0,
       target: 1,
+      spawnPoint: [0, 0, -75],
+      spawnYaw: Math.PI,
     },
   ];
 

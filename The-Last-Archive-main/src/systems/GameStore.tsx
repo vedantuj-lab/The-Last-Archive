@@ -49,6 +49,7 @@ export type ActiveModal =
   | { type: 'hints' }
   | { type: 'auth' }
   | { type: 'profile' }
+  | { type: 'demo_sim' }
   | { type: 'pause' }
   | { type: 'settings' }
   | { type: 'credits' }

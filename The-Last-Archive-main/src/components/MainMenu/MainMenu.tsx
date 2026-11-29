@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Compass,
+  HelpCircle,
   Play,
   RotateCcw,
   Settings,
@@ -19,20 +20,51 @@ export const StudioLogoSequence: React.FC<{ onComplete: () => void }> = ({ onCom
   return (
     <div
       onClick={onComplete}
-      className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#040711] p-6 text-center cursor-pointer select-none"
+      className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#040711] p-6 text-center cursor-pointer select-none overflow-hidden"
     >
-      <div className="relative flex flex-col items-center animate-fade-in">
-        <div className="mb-4 rounded-2xl bg-cyan-950/80 p-5 text-cyan-400 border border-cyan-500/40 shadow-2xl shadow-cyan-500/20 animate-pulse">
-          <Sparkles className="h-12 w-12" />
+      {/* Pure Logo Screen — Ancient Digital Archive Gateway Logo */}
+      <div className="relative flex flex-col items-center max-w-lg">
+        {/* SVG Ancient Gateway with Glowing Golden Memory Crystal */}
+        <div className="relative flex items-center justify-center mb-6">
+          <svg className="h-32 w-32 md:h-40 md:w-40 animate-pulse" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="gatewayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#22d3ee" />
+                <stop offset="50%" stopColor="#a855f7" />
+                <stop offset="100%" stopColor="#f59e0b" />
+              </linearGradient>
+            </defs>
+            {/* Outer Gateway Arch */}
+            <path
+              d="M 20 80 L 20 40 A 30 30 0 0 1 80 40 L 80 80"
+              fill="none"
+              stroke="url(#gatewayGrad)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            {/* Inner Gateway Arch */}
+            <path
+              d="M 32 80 L 32 45 A 18 18 0 0 1 68 45 L 68 80"
+              fill="none"
+              stroke="#06b6d4"
+              strokeWidth="2.5"
+              strokeDasharray="4 2"
+            />
+            {/* Central Glowing Golden Memory Crystal */}
+            <polygon points="50,30 62,50 50,70 38,50" fill="#f59e0b" stroke="#fef08a" strokeWidth="1.5" />
+          </svg>
         </div>
-        <div className="font-mono text-xs tracking-[0.3em] text-cyan-400 uppercase">
-          A C I D _ L A B S
-        </div>
-        <h2 className="font-display mt-2 text-3xl font-extrabold tracking-widest text-white">
-          STUDIO ARCHIVE
-        </h2>
-        <p className="mt-3 font-mono text-xs text-slate-400">
-          Initializing Neural Renderer v2098... Click to Skip
+
+        {/* Title & Tagline */}
+        <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-widest text-white drop-shadow-lg">
+          THE LAST ARCHIVE
+        </h1>
+        <p className="mt-2 font-mono text-xs tracking-[0.25em] text-amber-400 uppercase">
+          EVERY FORGOTTEN WORLD HAS A STORY
+        </p>
+
+        <p className="mt-8 font-mono text-[10px] text-slate-500 animate-pulse">
+          [ CLICK ANYWHERE TO AUTHENTICATE ]
         </p>
       </div>
     </div>
@@ -189,6 +221,13 @@ export const MainMenuScreen: React.FC = () => {
           >
             <RotateCcw className="h-4 w-4" />
             New Adventure
+          </button>
+          <button
+            onClick={() => openModal({ type: 'demo_sim' })}
+            className="flex items-center gap-2 rounded-xl border border-amber-500/50 bg-amber-950/40 px-5 py-3 text-xs font-bold text-amber-300 hover:bg-amber-900/60 whitespace-nowrap"
+          >
+            <HelpCircle className="h-4 w-4" />
+            How to Play (Demo)
           </button>
           <button
             onClick={() => openModal({ type: 'field_guide' })}
