@@ -712,6 +712,37 @@ const SecurityGate: React.FC<{
   );
 };
 
+const ModularBuilding: React.FC<{
+  position: [number, number, number];
+  size: [number, number, number];
+  accentColor?: string;
+  label?: string;
+  doorOffsetZ?: number;
+}> = ({ position, size, accentColor = '#22d3ee', label, doorOffsetZ }) => {
+  const doorZ = doorOffsetZ ?? size[2] / 2;
+  return (
+    <group position={position}>
+      {/* Exterior Architectural Shell */}
+      <mesh position={[0, size[1] / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[size[0], size[1], size[2]]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.8} />
+      </mesh>
+      {/* Entrance Door Frame Accent */}
+      <mesh position={[0, 1.8, doorZ]}>
+        <boxGeometry args={[3.2, 3.6, 0.25]} />
+        <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.4} />
+      </mesh>
+      {/* Interior Floor Slate */}
+      <mesh position={[0, 0.1, 0]} receiveShadow>
+        <boxGeometry args={[size[0] - 0.4, 0.2, size[2] - 0.4]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.5} metalness={0.6} />
+      </mesh>
+      {/* Interior Chamber Ambient Light */}
+      <pointLight position={[0, size[1] - 0.5, 0]} color={accentColor} intensity={4.5} distance={size[0] * 1.5} />
+    </group>
+  );
+};
+
   return (
     <group>
       {/* Continuous Dark Cyber Terrain Floor */}
@@ -763,20 +794,13 @@ const SecurityGate: React.FC<{
       />
 
       {/* ============================================================ */}
-      {/* SECTOR 1: FORGOTTEN FORUM (Digital Community Plaza)          */}
+      {/* DISTRICT 01: FORGOTTEN FORUM (Community Archive Plaza)       */}
       {/* ============================================================ */}
       <group>
-        {/* Side Industrial Facility: Robot Workshop Hangar (model.glb) */}
-        <EnvironmentModelSlot
-          assetKey="envModel"
-          position={[-28, 0, 18]}
-          rotationY={Math.PI / 2}
-          scale={0.85}
-          restored={restored}
-        />
+        {/* Walkable Community Archive Building */}
+        <ModularBuilding position={[-18, 0, 18]} size={[12, 6, 12]} accentColor="#22d3ee" label="COMMUNITY ARCHIVE" />
 
-        {/* Central Forum Community Plaza Structure */}
-        {/* Central Meeting Square Pedestal */}
+        {/* Central Forum Meeting Square Pedestal */}
         <mesh position={[0, 0.15, 18]} castShadow receiveShadow>
           <boxGeometry args={[14, 0.3, 14]} />
           <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.8} />
