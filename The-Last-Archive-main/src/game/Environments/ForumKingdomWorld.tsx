@@ -763,20 +763,41 @@ const SecurityGate: React.FC<{
       />
 
       {/* ============================================================ */}
-      {/* SECTOR 1: FORGOTTEN FORUM (Robot Workshop Hangar model.glb) */}
+      {/* SECTOR 1: FORGOTTEN FORUM (Digital Community Plaza)          */}
       {/* ============================================================ */}
       <group>
-        {/* Primary Playable 1:1 Scale World Environment: Robot Workshop Hangar (578 meshes) */}
+        {/* Side Industrial Facility: Robot Workshop Hangar (model.glb) */}
         <EnvironmentModelSlot
           assetKey="envModel"
-          position={[0, 0, 0]}
-          rotationY={Math.PI}
-          scale={1.0}
+          position={[-28, 0, 18]}
+          rotationY={Math.PI / 2}
+          scale={0.85}
           restored={restored}
         />
 
+        {/* Central Forum Community Plaza Structure */}
+        {/* Central Meeting Square Pedestal */}
+        <mesh position={[0, 0.15, 18]} castShadow receiveShadow>
+          <boxGeometry args={[14, 0.3, 14]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.8} />
+        </mesh>
+
+        {/* Digital Notice Monuments */}
+        {[-6, 6].map((x, idx) => (
+          <group key={`notice_${idx}`} position={[x, 0, 22]}>
+            <mesh position={[0, 1.8, 0]} castShadow>
+              <cylinderGeometry args={[0.4, 0.55, 3.6, 8]} />
+              <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.85} />
+            </mesh>
+            <mesh position={[0, 3.4, 0]}>
+              <boxGeometry args={[1.8, 1.2, 0.1]} />
+              <meshStandardMaterial color="#22d3ee" emissive="#06b6d4" emissiveIntensity={1.2} />
+            </mesh>
+          </group>
+        ))}
+
         {/* Holographic Forum Signboard */}
-        <mesh position={[0, 4.2, -8.5]}>
+        <mesh position={[0, 4.2, 11]}>
           <planeGeometry args={[6.4, 2.8]} />
           <meshBasicMaterial map={holoTextures.forumSign} transparent opacity={0.92} />
         </mesh>

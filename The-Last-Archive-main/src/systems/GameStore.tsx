@@ -164,7 +164,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     []
   );
 
-  const triggerActionAnim = useCallback((anim: CharacterActionAnim, durationMs = 1500) => {
+  const triggerActionAnim = useCallback((anim: CharacterActionAnim, durationMs = 800) => {
     if (actionTimerRef.current) window.clearTimeout(actionTimerRef.current);
     setActionAnim(anim);
     actionTimerRef.current = window.setTimeout(() => {

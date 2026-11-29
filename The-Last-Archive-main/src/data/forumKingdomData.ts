@@ -269,7 +269,7 @@ export const RELICS: RelicDef[] = [
     id: 'final_community_post',
     name: 'Final Community Post',
     locationId: 'final_archive',
-    position: [7.5, 1.15, -43],
+    position: [0, 1.15, -72],
     eraTag: 'Broadcast #FINAL · Year 2042',
     shortDesc: 'The last transmission saved inside the Final Archive buffer moments before total blackout.',
     historicalRecord:

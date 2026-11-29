@@ -24,8 +24,8 @@ export const ThirdPersonCamera: React.FC = () => {
   const { gl, camera, scene } = useThree();
 
   const yawRef = useRef(0); // Camera azimuth behind character
-  const pitchRef = useRef(0.36); // Slightly above character
-  const distRef = useRef(6.4);
+  const pitchRef = useRef(0.28); // Elevated slightly above character for wide framing
+  const distRef = useRef(6.2); // Expands follow distance so character occupies ~12% screen height
   const draggingRef = useRef(false);
   const lastPointerRef = useRef({ x: 0, y: 0 });
   const initializedRef = useRef(false);
