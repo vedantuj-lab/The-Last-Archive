@@ -55,7 +55,7 @@ export function createInitialSaveState(): SaveGameState {
     savedAt: new Date().toISOString(),
     screen: 'menu',
     currentLocation: 'forgotten_forum',
-    playerPosition: [0, 0, 3.5],
+    playerPosition: [0, 0, 0],
     visitedLocations: ['forgotten_forum'],
     collectedRelics: [],
     inspectedEvidence: [],

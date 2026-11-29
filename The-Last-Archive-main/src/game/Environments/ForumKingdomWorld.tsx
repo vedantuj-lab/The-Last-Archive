@@ -498,28 +498,11 @@ export const ForumKingdomWorld: React.FC = () => {
 
   return (
     <group>
-      {/* Subtle dark cyber-void subfloor grid far beneath platforms */}
-      <gridHelper args={[160, 80, '#0e7490', '#0f172a']} position={[0, -0.18, -12]} />
-
-      {/* Inter-Sector Connecting Cyber-Walkway Bridges */}
-      {/* North-South Central Spine Bridge */}
-      <mesh position={[0, -0.08, -10]} receiveShadow material={floorMaterial}>
-        <boxGeometry args={[4.2, 0.16, 76]} />
-      </mesh>
-      {/* East-West Crosswalk Bridge */}
-      <mesh position={[0, -0.08, 0]} receiveShadow material={floorMaterial}>
-        <boxGeometry args={[68, 0.16, 4.2]} />
-      </mesh>
-      {/* Moderator Corridor Bridge */}
-      <mesh position={[-8, -0.08, -22]} receiveShadow material={floorMaterial}>
-        <boxGeometry args={[12, 0.16, 4.2]} />
-      </mesh>
-
       {/* ============================================================ */}
       {/* SECTOR 1: FORGOTTEN FORUM (Robot Workshop Hangar model.glb) */}
       {/* ============================================================ */}
       <group>
-        {/* Primary Playable 1:1 Scale Environment: Robot Workshop Hangar (578 meshes) */}
+        {/* Primary Playable 1:1 Scale World Environment: Robot Workshop Hangar (578 meshes) */}
         <EnvironmentModelSlot
           assetKey="envModel"
           position={[0, 0, 0]}
