@@ -45,6 +45,10 @@ export type ActiveModal =
   | { type: 'truth_engine' }
   | { type: 'journal' }
   | { type: 'missions' }
+  | { type: 'field_guide' }
+  | { type: 'hints' }
+  | { type: 'auth' }
+  | { type: 'profile' }
   | { type: 'pause' }
   | { type: 'settings' }
   | { type: 'credits' }

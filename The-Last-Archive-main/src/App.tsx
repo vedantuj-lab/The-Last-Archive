@@ -24,6 +24,9 @@ import {
   PauseModal,
   SettingsModal,
 } from './components/PauseMenu/PauseSettingsModal';
+import { ArchivistsFieldGuideModal } from './components/Tutorial/ArchivistFieldGuideModal';
+import { ArchiveAssistantModal } from './components/Hints/ArchiveAssistantModal';
+import { AuthModal, PlayerProfileModal } from './components/Auth/AuthProfileModals';
 import { specialMechanismRegistry } from './systems/SpecialMechanism';
 
 const ArchiveExperience: React.FC = () => {
@@ -48,6 +51,10 @@ const ArchiveExperience: React.FC = () => {
       )}
       {activeModal?.type === 'journal' && <RelicJournalModal />}
       {activeModal?.type === 'missions' && <MissionTrackerModal />}
+      {activeModal?.type === 'field_guide' && <ArchivistsFieldGuideModal />}
+      {activeModal?.type === 'hints' && <ArchiveAssistantModal />}
+      {activeModal?.type === 'auth' && <AuthModal />}
+      {activeModal?.type === 'profile' && <PlayerProfileModal />}
       {activeModal?.type === 'investigation' && (
         <InvestigationModal investigationId={activeModal.investigationId} />
       )}

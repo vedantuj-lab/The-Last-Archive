@@ -1,53 +1,179 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
+  CheckCircle2,
   Compass,
-  Lock,
   Play,
   RotateCcw,
   Settings,
   Sparkles,
-  CheckCircle2,
-  BookOpen,
+  User,
+  Zap,
 } from 'lucide-react';
-import { CIVILIZATIONS } from '../../data/forumKingdomData';
+import { FORUM_LOCATIONS } from '../../data/forumKingdomData';
 import { useGame } from '../../systems/GameStore';
+import { getSavedAccount } from '../Auth/AuthProfileModals';
+
+export const StudioLogoSequence: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+  return (
+    <div
+      onClick={onComplete}
+      className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#040711] p-6 text-center cursor-pointer select-none"
+    >
+      <div className="relative flex flex-col items-center animate-fade-in">
+        <div className="mb-4 rounded-2xl bg-cyan-950/80 p-5 text-cyan-400 border border-cyan-500/40 shadow-2xl shadow-cyan-500/20 animate-pulse">
+          <Sparkles className="h-12 w-12" />
+        </div>
+        <div className="font-mono text-xs tracking-[0.3em] text-cyan-400 uppercase">
+          A C I D _ L A B S
+        </div>
+        <h2 className="font-display mt-2 text-3xl font-extrabold tracking-widest text-white">
+          STUDIO ARCHIVE
+        </h2>
+        <p className="mt-3 font-mono text-xs text-slate-400">
+          Initializing Neural Renderer v2098... Click to Skip
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export const IntroSequenceScreen: React.FC = () => {
+  const { enterForumKingdom } = useGame();
+  const [stage, setStage] = useState(0);
+
+  const INTRO_STORY_STEPS = [
+    {
+      title: 'THE GREAT ERASURE OF 2098',
+      subtitle: '94.6% of Human Digital Memory Vanished in 19 Seconds',
+      body: 'In 2098, an external root override dropped historical tables across public databases. Forum Kingdom—humanity’s greatest digital civilization—went silent in an instant.',
+    },
+    {
+      title: 'THE LAST ARCHIVIST',
+      subtitle: 'Equipped with Quantum Scanning Neural Gear',
+      body: 'You awaken in Sector 1 (Forgotten Forum). Your mission is to explore 3D ruins, recover lost relics, investigate audit traces, and resolve the Memory Domino Protocol.',
+    },
+    {
+      title: 'ONE MEMORY RESTORED',
+      subtitle: 'A Thousand Consequences Awakened',
+      body: 'Every relic decision (PRESERVE vs QUARANTINE) alters Archive Stability, Corruption %, unlocked security gates, and Truth Engine evidence weights. Restore history.',
+    },
+  ];
+
+  const currentStep = INTRO_STORY_STEPS[stage] || INTRO_STORY_STEPS[0];
+
+  return (
+    <div className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-[#060911]/95 p-6 backdrop-blur-md">
+      <div className="relative max-w-2xl overflow-hidden rounded-2xl border border-cyan-500/40 bg-[#0b111e] p-8 shadow-2xl shadow-cyan-950/40 md:p-10">
+        <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-cyan-500 via-amber-400 to-purple-500 animate-pulse" />
+
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <p className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
+            Opening Story Cinematic · {stage + 1}/3
+          </p>
+          <button
+            onClick={enterForumKingdom}
+            className="text-xs font-mono text-slate-400 hover:text-white"
+          >
+            Skip Intro [ESC]
+          </button>
+        </div>
+
+        <div className="mt-6">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-white md:text-3xl">
+            {currentStep.title}
+          </h2>
+          <p className="mt-1 font-mono text-xs text-amber-400">{currentStep.subtitle}</p>
+          <p className="mt-4 font-mono text-xs leading-relaxed text-slate-300">
+            {currentStep.body}
+          </p>
+        </div>
+
+        <div className="mt-8 flex items-center justify-between border-t border-slate-800/80 pt-5">
+          <div className="flex gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className={`h-1.5 w-6 rounded-full transition-colors ${
+                  i === stage ? 'bg-cyan-400' : 'bg-slate-800'
+                }`}
+              />
+            ))}
+          </div>
+
+          {stage < 2 ? (
+            <button
+              onClick={() => setStage((s: number) => s + 1)}
+              className="flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 font-display text-xs font-bold text-slate-950 hover:bg-cyan-400"
+            >
+              Next Chapter
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          ) : (
+            <button
+              onClick={enterForumKingdom}
+              className="flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-2.5 font-display text-xs font-bold text-slate-950 hover:bg-amber-300"
+            >
+              Enter Forum Kingdom
+              <Sparkles className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const MainMenuScreen: React.FC = () => {
   const { hasSaveFile, startNewGame, continueGame, openModal } = useGame();
+  const account = getSavedAccount();
 
   return (
-    <div className="pointer-events-auto absolute inset-0 z-30 flex flex-col justify-between bg-gradient-to-r from-[#060911]/95 via-[#060911]/70 to-transparent p-8 md:p-14">
+    <div className="pointer-events-auto absolute inset-0 z-30 flex flex-col justify-between bg-gradient-to-r from-[#060911]/98 via-[#060911]/80 to-transparent p-8 md:p-14">
+      {/* Top Bar */}
       <div className="flex items-center justify-between">
-        <span className="font-mono-tabular text-xs tracking-widest text-cyan-400 uppercase">
-          Year 2098 · Preservation Node Active
-        </span>
-        <button
-          onClick={() => openModal({ type: 'credits' })}
-          className="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300"
-        >
-          Credits
-        </button>
+        <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase">
+          <Zap className="h-4 w-4 text-cyan-400" />
+          <span>Year 2098 · Open World Cyber-Archaeology</span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => openModal({ type: 'auth' })}
+            className="flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-[#090e1a]/90 px-3.5 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-950"
+          >
+            <User className="h-3.5 w-3.5" />
+            <span>{account ? account.name : 'Sign In / Account'}</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'credits' })}
+            className="text-xs font-medium text-slate-300 hover:text-cyan-300"
+          >
+            Credits
+          </button>
+        </div>
       </div>
 
+      {/* Title & Actions */}
       <div className="max-w-xl">
-        <p className="font-mono-tabular text-xs tracking-[0.22em] text-amber-400 uppercase">
-          Cyber-Archaeology Third-Person Adventure
+        <p className="font-mono text-xs tracking-[0.22em] text-amber-400 uppercase">
+          Browser-Based 3D Open-World Adventure
         </p>
-        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-white md:text-6xl">
+        <h1 className="font-display mt-2 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
           THE LAST ARCHIVE
         </h1>
-        <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300">
-          Every forgotten world has a story. Every lost memory deserves to be found. Enter
-          the silent ruins of the Great Erasure and recover humanity&apos;s vanished digital
-          history.
+        <p className="mt-3 max-w-lg font-mono text-xs leading-relaxed text-slate-300">
+          Every forgotten world has a story. Every lost memory deserves to be found.
+          Explore the connected 3D sectors of Forum Kingdom and resolve the Memory Domino Protocol.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {hasSaveFile && (
             <button
               onClick={continueGame}
-              className="flex items-center gap-2.5 rounded-lg bg-cyan-500 px-6 py-3 font-display text-sm font-semibold tracking-wide text-slate-950 transition-colors hover:bg-cyan-400 whitespace-nowrap"
+              className="flex items-center gap-2.5 rounded-xl bg-cyan-400 px-6 py-3 font-display text-xs font-bold text-slate-950 hover:bg-cyan-300 whitespace-nowrap shadow-lg shadow-cyan-500/20"
             >
               <Play className="h-4 w-4" />
               Continue Archive
@@ -55,276 +181,149 @@ export const MainMenuScreen: React.FC = () => {
           )}
           <button
             onClick={startNewGame}
-            className={`flex items-center gap-2.5 rounded-lg px-6 py-3 font-display text-sm font-semibold tracking-wide transition-colors whitespace-nowrap ${
+            className={`flex items-center gap-2.5 rounded-xl px-6 py-3 font-display text-xs font-bold transition-colors whitespace-nowrap ${
               hasSaveFile
-                ? 'border border-slate-600 bg-slate-900/90 text-slate-100 hover:border-cyan-400 hover:text-cyan-300'
-                : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'
+                ? 'border border-slate-700 bg-slate-900/90 text-slate-100 hover:border-cyan-400 hover:text-cyan-300'
+                : 'bg-cyan-400 text-slate-950 hover:bg-cyan-300'
             }`}
           >
             <RotateCcw className="h-4 w-4" />
-            New Game
+            New Adventure
+          </button>
+          <button
+            onClick={() => openModal({ type: 'field_guide' })}
+            className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-3 text-xs font-bold text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap"
+          >
+            <BookOpen className="h-4 w-4" />
+            Field Guide
           </button>
           <button
             onClick={() => openModal({ type: 'settings' })}
-            className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/85 px-5 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap"
+            className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/85 px-4 py-3 text-xs font-bold text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap"
           >
             <Settings className="h-4 w-4" />
-            Settings
           </button>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400">
+      {/* Controls Info Strip */}
+      <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
         <span>WASD Move</span>
-        <span aria-hidden="true">·</span>
+        <span>·</span>
         <span>Shift Run</span>
-        <span aria-hidden="true">·</span>
+        <span>·</span>
+        <span>Space Jump</span>
+        <span>·</span>
         <span>Drag Mouse Orbit Camera</span>
-        <span aria-hidden="true">·</span>
-        <span>E Inspect &amp; Interact</span>
-      </div>
-    </div>
-  );
-};
-
-export const IntroSequenceScreen: React.FC = () => {
-  const { setScreen } = useGame();
-
-  return (
-    <div className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center bg-[#060911]/94 p-6 backdrop-blur-sm">
-      <div className="relative max-w-2xl overflow-hidden rounded-2xl border border-cyan-500/35 bg-[#0b111e]/95 p-8 shadow-2xl shadow-cyan-950/40 md:p-10">
-        {/* Animated Cyber Grid Accent Line */}
-        <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-500 animate-pulse" />
-
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <p className="font-mono-tabular text-xs tracking-widest text-cyan-400 uppercase">
-            Historical Briefing · Year 2098
-          </p>
-          <span className="flex items-center gap-1.5 rounded-full bg-cyan-950/80 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 border border-cyan-500/30">
-            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-cyan-400" />
-            NEURAL LINK ACTIVE
-          </span>
-        </div>
-
-        <h2 className="font-display mt-4 text-3xl font-bold text-white md:text-4xl">
-          After The Great Erasure
-        </h2>
-
-        <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-300 md:text-base">
-          <p>
-            Fifty-six years ago, a cascading deletion event wiped nearly every public record
-            from the global network. Forums vanished overnight. Search engines lost their
-            indexes. Digital libraries crumbled into unreadable noise.
-          </p>
-          <p>
-            Only one preservation vault survived: <strong className="text-cyan-300">The Last Archive</strong>.
-            As the Last Archivist, you are descending into the first shattered civilization—
-            <strong className="text-white"> Forum Kingdom</strong>—to recover lost relics,
-            interrogate conflicting logs, and uncover whether humanity abandoned its past or
-            had it stolen.
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 pt-6">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Explore · Discover · Investigate · Solve · Reconstruct · Decide · Restore</span>
-          </div>
-          <button
-            onClick={() => setScreen('map')}
-            className="flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-display text-sm font-semibold text-slate-950 transition-all hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-500/25 whitespace-nowrap"
-          >
-            Open Archive Map
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
+        <span>·</span>
+        <span>E Inspect</span>
       </div>
     </div>
   );
 };
 
 export const ArchiveMapScreen: React.FC = () => {
-  const { state, enterForumKingdom, setScreen } = useGame();
+  const { state, setScreen, teleportToLocation } = useGame();
 
   return (
-    <div className="pointer-events-auto absolute inset-0 z-30 flex flex-col justify-between overflow-y-auto bg-[#060911]/94 p-6 md:p-12">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+    <div className="pointer-events-auto absolute inset-0 z-30 flex flex-col justify-between bg-[#060911]/92 p-8 md:p-12">
+      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
         <div>
-          <p className="font-mono-tabular text-xs tracking-widest text-cyan-400 uppercase">
-            Archive Navigation Network
-          </p>
-          <h2 className="font-display mt-1 text-3xl font-bold text-white">
-            Five Lost Digital Civilizations
-          </h2>
+          <span className="font-mono text-xs uppercase text-cyan-400">
+            Archive Map · Forum Kingdom Complex
+          </span>
+          <h2 className="font-display text-2xl font-bold text-white">5 Connected Sectors</h2>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="text-right">
-            <div className="text-xs text-slate-400">Archive Points</div>
-            <div className="font-mono-tabular text-lg font-semibold text-amber-400">
-              {state.archivePoints}
-            </div>
-          </div>
-          <button
-            onClick={() => setScreen('menu')}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300 hover:border-slate-500 hover:text-white"
-          >
-            Main Menu
-          </button>
-        </div>
+        <button
+          onClick={() => setScreen('playing')}
+          className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
+        >
+          Return to Game [ESC]
+        </button>
       </div>
 
-      <div className="mx-auto my-8 grid w-full max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {CIVILIZATIONS.map((civ, idx) => {
-          const isUnlocked = state.unlockedCivilizations.includes(civ.id);
-          const isRestored = civ.id === 'forum_kingdom' && state.forumRestored;
-
+      <div className="grid gap-4 md:grid-cols-3">
+        {FORUM_LOCATIONS.map((loc) => {
+          const isVisited = state.visitedLocations.includes(loc.id);
           return (
             <div
-              key={civ.id}
-              className={`flex flex-col justify-between rounded-xl border p-6 transition-colors ${
-                civ.playable
-                  ? 'border-cyan-500/45 bg-[#0c1424]'
-                  : isUnlocked
-                    ? 'border-sky-500/35 bg-[#0b1220]'
-                    : 'border-slate-800 bg-[#090d16]/85 opacity-80'
+              key={loc.id}
+              className={`rounded-2xl border p-5 transition-all ${
+                isVisited
+                  ? 'border-cyan-500/40 bg-[#090e1a]/95'
+                  : 'border-slate-800 bg-[#060911]/60 opacity-60'
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-mono-tabular">
-                    0{idx + 1}. {civ.era}
-                  </span>
-                  {isRestored ? (
-                    <span className="flex items-center gap-1 font-medium text-emerald-400">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      Restored
-                    </span>
-                  ) : isUnlocked ? (
-                    <span className="font-medium text-cyan-400">Unlocked</span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-slate-500">
-                      <Lock className="h-3.5 w-3.5" />
-                      Locked
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="font-display mt-3 text-xl font-bold text-white">
-                  {civ.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {civ.description}
-                </p>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase text-cyan-400">
+                  {loc.subtitle}
+                </span>
+                {isVisited && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
               </div>
-
-              <div className="mt-6 border-t border-slate-800/80 pt-4">
-                {civ.playable ? (
-                  <button
-                    onClick={enterForumKingdom}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 font-display text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
-                  >
-                    <Compass className="h-4 w-4" />
-                    {state.forumRestored ? 'Re-Enter Forum Kingdom' : 'Enter Forum Kingdom'}
-                  </button>
-                ) : isUnlocked ? (
-                  <div className="rounded-lg border border-sky-500/30 bg-sky-950/30 px-3 py-2 text-center text-xs text-sky-300">
-                    Chapter Unlocked — Search Empire gateway ready for future expedition.
-                  </div>
-                ) : (
-                  <div className="text-xs text-slate-500">{civ.unlockCondition}</div>
-                )}
-              </div>
+              <h3 className="font-display text-lg font-bold text-white mt-1">{loc.name}</h3>
+              <p className="mt-2 font-mono text-xs text-slate-300">{loc.description}</p>
+              {isVisited && (
+                <button
+                  onClick={() => {
+                    teleportToLocation(loc.id);
+                    setScreen('playing');
+                  }}
+                  className="mt-4 w-full rounded-xl bg-cyan-950 border border-cyan-500/40 py-2 text-xs font-bold text-cyan-300 hover:bg-cyan-900"
+                >
+                  Travel to Sector
+                </button>
+              )}
             </div>
           );
         })}
       </div>
 
-      <div className="mx-auto w-full max-w-6xl text-xs text-slate-500">
-        Forum Kingdom is fully playable. Restoring its Central Archive unlocks Search Empire.
+      <div className="text-xs font-mono text-slate-500 text-center">
+        Select a discovered sector to fast-travel via inter-sector cyber corridors.
       </div>
     </div>
   );
 };
 
 export const EndingSummaryScreen: React.FC = () => {
-  const { state, setScreen, enterForumKingdom } = useGame();
+  const { state, setScreen } = useGame();
 
   return (
-    <div className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center overflow-y-auto bg-[#060911]/92 p-6">
-      <div className="w-full max-w-2xl rounded-2xl border border-emerald-500/40 bg-[#0b1322] p-8 md:p-10">
-        <div className="flex items-center gap-2 text-emerald-400">
-          <Sparkles className="h-5 w-5" />
-          <span className="font-mono-tabular text-xs tracking-widest uppercase">
-            Civilization Restored
-          </span>
+    <div className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-[#060911]/96 p-6 backdrop-blur-md">
+      <div className="max-w-xl rounded-2xl border border-emerald-500/50 bg-[#0b111e] p-8 text-center shadow-2xl">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/50">
+          <Sparkles className="h-8 w-8" />
         </div>
-
-        <h2 className="font-display mt-3 text-3xl font-bold text-white md:text-4xl">
-          FORUM KINGDOM RESTORED
+        <div className="font-mono text-xs uppercase text-emerald-400">
+          FORUM KINGDOM FULLY RESTORED
+        </div>
+        <h2 className="font-display mt-2 text-3xl font-extrabold text-white">
+          THE LAST ARCHIVE RESTORED
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">
-          The Central Archive Core has re-indexed the lost threads, member profiles, and
-          moderator records. A beacon now shines across the network, unlocking the path to{' '}
-          <strong className="text-cyan-300">Search Empire</strong>.
+        <p className="mt-3 font-mono text-xs leading-relaxed text-slate-300">
+          Congratulations, Senior Archivist! You have recovered all 5 relics, resolved the Memory
+          Domino Protocol, and re-activated the Central Core.
         </p>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-            <div className="text-xs text-slate-400">Archive Points</div>
-            <div className="font-mono-tabular mt-1 text-2xl font-bold text-amber-400">
-              {state.archivePoints}
-            </div>
+        <div className="mt-6 grid grid-cols-2 gap-3 text-left">
+          <div className="rounded-xl border border-slate-800 bg-[#060911] p-3">
+            <div className="text-[10px] font-mono text-slate-400 uppercase">Archive Points</div>
+            <div className="font-display text-lg font-bold text-cyan-300">{state.archivePoints}</div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-            <div className="text-xs text-slate-400">Relics</div>
-            <div className="font-mono-tabular mt-1 text-2xl font-bold text-cyan-300">
-              {state.collectedRelics.length}/5
-            </div>
-          </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-            <div className="text-xs text-slate-400">Investigations</div>
-            <div className="font-mono-tabular mt-1 text-2xl font-bold text-emerald-400">
-              {state.completedInvestigations.length}/3
-            </div>
-          </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-            <div className="text-xs text-slate-400">Puzzles</div>
-            <div className="font-mono-tabular mt-1 text-2xl font-bold text-sky-300">
-              {state.solvedPuzzles.length}/3
+          <div className="rounded-xl border border-slate-800 bg-[#060911] p-3">
+            <div className="text-[10px] font-mono text-slate-400 uppercase">Final Stability</div>
+            <div className="font-display text-lg font-bold text-emerald-400">
+              {state.dominoState.archiveStability}%
             </div>
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <div className="text-xs font-medium text-slate-400">Final Conclusion Logged</div>
-          <div className="mt-1 text-sm font-semibold text-white">
-            {state.truthEngineChoice === 'B'
-              ? 'Theory B: Deliberate Erasure — Verified by Archive Forensics'
-              : state.truthEngineChoice === 'A'
-                ? 'Theory A: Voluntary Abandonment'
-                : 'Completed'}
-          </div>
-          <div className="mt-2 flex items-center gap-2 text-xs text-cyan-300">
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Search Empire is now unlocked on the Archive Map.</span>
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-end gap-3">
-          <button
-            onClick={enterForumKingdom}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 hover:text-white"
-          >
-            Continue Exploring
-          </button>
-          <button
-            onClick={() => setScreen('map')}
-            className="flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-2.5 font-display text-sm font-semibold text-slate-950 hover:bg-emerald-400"
-          >
-            Return to Archive Map
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
+        <button
+          onClick={() => setScreen('playing')}
+          className="mt-6 w-full rounded-xl bg-emerald-400 py-3 font-display text-xs font-bold text-slate-950 hover:bg-emerald-300"
+        >
+          Free Explore Forum Kingdom
+        </button>
       </div>
     </div>
   );

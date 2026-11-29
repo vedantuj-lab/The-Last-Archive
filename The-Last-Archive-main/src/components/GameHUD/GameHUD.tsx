@@ -3,6 +3,7 @@ import {
   BookOpen,
   Compass,
   Crosshair,
+  Lightbulb,
   ListChecks,
   Map as MapIcon,
   Pause,
@@ -199,6 +200,24 @@ export const GameHUD: React.FC = () => {
               </span>
             </div>
           </div>
+
+          <button
+            onClick={() => openModal({ type: 'field_guide' })}
+            title="Archivist Field Guide (Tutorial Book)"
+            className="flex items-center gap-1.5 rounded-xl border border-cyan-500/50 bg-cyan-950/60 px-3 py-2.5 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-900 whitespace-nowrap"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>Field Guide</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'hints' })}
+            title="Archive Assistant Hints"
+            className="flex items-center gap-1.5 rounded-xl border border-amber-500/50 bg-amber-950/60 px-3 py-2.5 text-xs font-semibold text-amber-300 transition-colors hover:bg-amber-900 whitespace-nowrap"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            <span>Hints</span>
+          </button>
 
           <button
             onClick={() => openModal({ type: 'journal' })}
