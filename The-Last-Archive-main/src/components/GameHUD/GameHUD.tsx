@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { FORUM_LOCATIONS } from '../../data/forumKingdomData';
 import { useGame } from '../../systems/GameStore';
+import { calculateResonanceStatus } from '../../systems/MemoryDominoSystem';
 
 const RESTORATION_CAPTIONS = [
   'Initializing Central Archive Core...',
@@ -59,29 +60,68 @@ export const GameHUD: React.FC = () => {
     );
   }
 
+  const resonanceStatus = calculateResonanceStatus(
+    state.dominoState.archiveStability,
+    state.dominoState.corruptionLevel
+  );
+
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-4 md:p-6">
       {/* Top Bar: Minimal HUD */}
       <div className="flex items-start justify-between gap-4">
         {/* Top-Left: Sector & Active Mission */}
-        <div className="pointer-events-auto max-w-sm rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-4 py-3">
-          <div className="flex items-center gap-2 text-xs text-cyan-400">
-            <Compass className="h-3.5 w-3.5 shrink-0" />
-            <span className="font-medium truncate">{currentLoc.name}</span>
-            <span className="text-slate-500">·</span>
-            <span className="text-slate-400 truncate">{currentLoc.subtitle}</span>
+        <div className="flex flex-col gap-2">
+          <div className="pointer-events-auto max-w-sm rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-4 py-3">
+            <div className="flex items-center gap-2 text-xs text-cyan-400">
+              <Compass className="h-3.5 w-3.5 shrink-0" />
+              <span className="font-medium truncate">{currentLoc.name}</span>
+              <span className="text-slate-500">·</span>
+              <span className="text-slate-400 truncate">{currentLoc.subtitle}</span>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between gap-3">
+              <span className="font-display text-sm font-semibold text-white truncate">
+                {activeMission.number}. {activeMission.title}
+              </span>
+              <span className="font-mono-tabular text-xs text-cyan-300 whitespace-nowrap">
+                {activeMission.progressText}
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-400 line-clamp-1">
+              {activeMission.objective}
+            </p>
           </div>
-          <div className="mt-1.5 flex items-center justify-between gap-3">
-            <span className="font-display text-sm font-semibold text-white truncate">
-              {activeMission.number}. {activeMission.title}
-            </span>
-            <span className="font-mono-tabular text-xs text-cyan-300 whitespace-nowrap">
-              {activeMission.progressText}
-            </span>
+
+          {/* Memory Domino Protocol Status Pill */}
+          <div className="pointer-events-auto flex items-center gap-3.5 rounded-xl border border-amber-500/35 bg-[#090e1a]/90 px-3.5 py-2 text-xs">
+            <div>
+              <span className="text-slate-400">Stability </span>
+              <span className="font-mono-tabular font-bold text-cyan-300">
+                {state.dominoState.archiveStability}%
+              </span>
+            </div>
+            <span className="text-slate-700">|</span>
+            <div>
+              <span className="text-slate-400">Corruption </span>
+              <span className="font-mono-tabular font-bold text-rose-400">
+                {state.dominoState.corruptionLevel}%
+              </span>
+            </div>
+            <span className="text-slate-700">|</span>
+            <div className="flex items-center gap-1 font-mono text-[11px]">
+              <span className="text-slate-400">Resonance </span>
+              <span
+                className={`font-semibold ${
+                  resonanceStatus === 'Stable'
+                    ? 'text-emerald-400'
+                    : resonanceStatus === 'Unstable'
+                      ? 'text-amber-400'
+                      : 'text-rose-400 animate-pulse'
+                }`}
+              >
+                {resonanceStatus}
+              </span>
+            </div>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400 line-clamp-1">
-            {activeMission.objective}
-          </p>
         </div>
 
         {/* Top-Right: Points, Relics & Menu Buttons */}

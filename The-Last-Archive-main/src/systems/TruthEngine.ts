@@ -1,4 +1,5 @@
-import { RELICS, RelicDef } from '../data/forumKingdomData';
+import { RELICS, RelicDef, RelicId } from '../data/forumKingdomData';
+import { DominoDecision } from './MemoryDominoSystem';
 
 export interface TruthEngineEvaluation {
   collectedEvidence: RelicDef[];
@@ -10,7 +11,10 @@ export interface TruthEngineEvaluation {
   evidenceStrengthLabel: string;
 }
 
-export function evaluateTruthEngine(collectedRelicIds: string[]): TruthEngineEvaluation {
+export function evaluateTruthEngine(
+  collectedRelicIds: string[],
+  dominoDecisions: Partial<Record<RelicId, DominoDecision>> = {}
+): TruthEngineEvaluation {
   const collectedEvidence = RELICS.filter((r) => collectedRelicIds.includes(r.id));
 
   let scoreA = 0;
@@ -18,6 +22,13 @@ export function evaluateTruthEngine(collectedRelicIds: string[]): TruthEngineEva
   for (const relic of collectedEvidence) {
     scoreA += relic.theoryWeights.A;
     scoreB += relic.theoryWeights.B;
+
+    const decision = dominoDecisions[relic.id];
+    if (decision === 'quarantine') {
+      scoreB += 2; // Quarantine decision logs extra audit proof of external tampering
+    } else if (decision === 'preserve' && relic.id === 'forgotten_thread') {
+      scoreA += 1; // Preserving founding thread highlights early community ideals
+    }
   }
 
   const maxPossibleA = RELICS.reduce((sum, r) => sum + r.theoryWeights.A, 0); // 4

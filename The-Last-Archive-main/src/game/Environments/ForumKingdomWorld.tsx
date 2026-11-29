@@ -488,7 +488,13 @@ export const ForumKingdomWorld: React.FC = () => {
     []
   );
 
-  const trimColor = restored ? '#10b981' : '#06b6d4';
+  const trimColor = restored
+    ? '#10b981'
+    : state.dominoState.corruptionLevel > 50
+      ? '#ef4444'
+      : '#06b6d4';
+
+  const isCorruptedState = state.dominoState.corruptionLevel >= 45 && !restored;
 
   return (
     <group>

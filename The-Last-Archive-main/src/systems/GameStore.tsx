@@ -31,6 +31,10 @@ import {
 } from './SaveSystem';
 import { MissionDef, computeMissions, getActiveMission } from './MissionSystem';
 import { audioManager } from '../audio/AudioManager';
+import {
+  DominoDecision,
+  evaluateDominoChain,
+} from './MemoryDominoSystem';
 
 export type ActiveModal =
   | null
@@ -102,6 +106,7 @@ interface GameContextValue {
   triggerInteractable: (target: InteractableTarget) => void;
   teleportToLocation: (locId: LocationId) => void;
   collectRelic: (relicId: RelicId) => void;
+  commitMemoryDomino: (relicId: RelicId, decision: DominoDecision) => void;
   inspectEvidence: (evidenceId: string, investigationId: InvestigationId) => void;
   solvePuzzle: (puzzleId: PuzzleId) => void;
   completeTimeline: () => void;
@@ -395,6 +400,68 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [pushToast, triggerActionAnim]
   );
 
+  const commitMemoryDomino = useCallback(
+    (relicId: RelicId, decision: DominoDecision) => {
+      const def = RELICS.find((r) => r.id === relicId);
+      if (!def) return;
+
+      setState((prev) => {
+        if (prev.dominoState.memoryDecisions[relicId]) return prev;
+
+        const chain = evaluateDominoChain(relicId, decision, prev.dominoState);
+        const isFirstCollect = !prev.collectedRelics.includes(relicId);
+
+        audioManager.playSfx(decision === 'preserve' ? 'relic' : 'glitch');
+        triggerActionAnim(decision === 'preserve' ? 'discover' : 'investigate', 2200);
+
+        const actionText = decision === 'preserve' ? 'Preserved' : 'Quarantined';
+        pushToast(
+          `Memory ${actionText}: ${def.name}`,
+          `Stability: ${chain.newStability}% (${chain.deltaStability >= 0 ? '+' : ''}${chain.deltaStability}%) · ${chain.newStatus}`,
+          decision === 'preserve' ? 'emerald' : 'gold'
+        );
+
+        const nextDecisions = {
+          ...prev.dominoState.memoryDecisions,
+          [relicId]: decision,
+        };
+
+        const nextPassages =
+          chain.unlockedPassage && !prev.dominoState.unlockedPassages.includes(chain.unlockedPassage)
+            ? [...prev.dominoState.unlockedPassages, chain.unlockedPassage]
+            : prev.dominoState.unlockedPassages;
+
+        const nextClues =
+          chain.unlockedPuzzleClue && !prev.dominoState.unlockedClues.includes(chain.unlockedPuzzleClue)
+            ? [...prev.dominoState.unlockedClues, chain.unlockedPuzzleClue]
+            : prev.dominoState.unlockedClues;
+
+        const newHistoryItem = {
+          relicId,
+          decision,
+          timestamp: new Date().toLocaleTimeString(),
+          summary: chain.cascadeSummary[0] || `${def.name} ${actionText}`,
+        };
+
+        return {
+          ...prev,
+          collectedRelics: isFirstCollect ? [...prev.collectedRelics, relicId] : prev.collectedRelics,
+          archivePoints: isFirstCollect ? prev.archivePoints + def.points : prev.archivePoints,
+          dominoState: {
+            ...prev.dominoState,
+            archiveStability: chain.newStability,
+            corruptionLevel: chain.newCorruption,
+            memoryDecisions: nextDecisions,
+            dominoHistory: [...prev.dominoState.dominoHistory, newHistoryItem],
+            unlockedPassages: nextPassages,
+            unlockedClues: nextClues,
+          },
+        };
+      });
+    },
+    [pushToast, triggerActionAnim]
+  );
+
   const inspectEvidence = useCallback(
     (evidenceId: string, investigationId: InvestigationId) => {
       const inv = INVESTIGATIONS.find((i) => i.id === investigationId);
@@ -644,6 +711,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     triggerInteractable,
     teleportToLocation,
     collectRelic,
+    commitMemoryDomino,
     inspectEvidence,
     solvePuzzle,
     completeTimeline,

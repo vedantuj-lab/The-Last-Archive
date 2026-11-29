@@ -27,3 +27,10 @@ class SpecialMechanismRegistry {
 }
 
 export const specialMechanismRegistry = new SpecialMechanismRegistry();
+
+// Official OUT OF BOUNDS Hackathon Registration: Path A — The Memory Domino Protocol
+specialMechanismRegistry.register({
+  id: 'memory_domino_protocol',
+  name: 'THE MEMORY DOMINO PROTOCOL',
+  description: 'One Memory Restored. A Thousand Consequences Awakened. Path A — The Domino Protocol for OUT OF BOUNDS Hackathon.',
+});

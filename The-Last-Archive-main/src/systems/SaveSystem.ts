@@ -1,4 +1,8 @@
 import { CivilizationId, LocationId } from '../data/forumKingdomData';
+import {
+  MemoryDominoState,
+  createInitialDominoState,
+} from './MemoryDominoSystem';
 
 export type ScreenState = 'menu' | 'intro' | 'map' | 'playing' | 'ending';
 
@@ -40,6 +44,7 @@ export interface SaveGameState {
   audioSettings: AudioSettings;
   graphicsSettings: GraphicsSettings;
   specialMechanism: SpecialMechanismState;
+  dominoState: MemoryDominoState;
 }
 
 const SAVE_KEY = 'the_last_archive_save_v1';
@@ -77,6 +82,7 @@ export function createInitialSaveState(): SaveGameState {
       mechanismId: null,
       payload: {},
     },
+    dominoState: createInitialDominoState(),
   };
 }
 
@@ -97,7 +103,7 @@ export function loadSavedGame(): SaveGameState | null {
           ? [
               Number(parsed.playerPosition[0]) || 0,
               Number(parsed.playerPosition[1]) || 0,
-              Number(parsed.playerPosition[2]) || 29,
+              Number(parsed.playerPosition[2]) || 3.5,
             ]
           : base.playerPosition,
       visitedLocations: Array.isArray(parsed.visitedLocations)
@@ -127,6 +133,23 @@ export function loadSavedGame(): SaveGameState | null {
       specialMechanism: {
         ...base.specialMechanism,
         ...(parsed.specialMechanism || {}),
+      },
+      dominoState: {
+        ...base.dominoState,
+        ...(parsed.dominoState || {}),
+        memoryDecisions: {
+          ...(base.dominoState.memoryDecisions || {}),
+          ...((parsed.dominoState && parsed.dominoState.memoryDecisions) || {}),
+        },
+        dominoHistory: Array.isArray(parsed.dominoState?.dominoHistory)
+          ? parsed.dominoState.dominoHistory
+          : base.dominoState.dominoHistory,
+        unlockedPassages: Array.isArray(parsed.dominoState?.unlockedPassages)
+          ? parsed.dominoState.unlockedPassages
+          : base.dominoState.unlockedPassages,
+        unlockedClues: Array.isArray(parsed.dominoState?.unlockedClues)
+          ? parsed.dominoState.unlockedClues
+          : base.dominoState.unlockedClues,
       },
     };
   } catch {
