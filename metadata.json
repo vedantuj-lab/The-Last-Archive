@@ -1,0 +1,6 @@
+{
+  "name": "The Last Archive",
+  "description": "A third-person 3D cyber-archaeology adventure game set in 2098. Explore Forum Kingdom, recover forgotten relics, investigate evidence, solve puzzles, and restore lost digital civilizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

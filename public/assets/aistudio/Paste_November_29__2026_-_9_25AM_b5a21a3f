@@ -1,0 +1,1187 @@
+# THE LAST ARCHIVE
+## Complete Master Development Prompt — Realistic 3D Adventure Game
+
+Act as an expert AAA game developer, 3D environment artist, gameplay programmer, character animator, cinematic designer, sound designer, UI/UX designer and software architect.
+
+Build a complete, immersive, realistic, browser-based 3D adventure game titled:
+
+# THE LAST ARCHIVE
+### Every Forgotten World Has a Story. Every Lost Memory Deserves to Be Found.
+
+IMPORTANT: This must be a REAL, PLAYABLE, THIRD-PERSON 3D GAME.
+
+Do not create a static website, dashboard, 2D game, simple puzzle website, or collection of cards.
+
+The game must have a realistic 3D world, a controllable humanoid character, working animations, explorable environments, interactive objects, missions, relic collection, investigations, puzzles, cinematic sequences, audio and meaningful progression.
+
+Use the uploaded 3D models, character and animation files wherever technically appropriate.
+
+Do not replace the uploaded character with a generic character without first attempting to integrate the supplied model.
+
+Build the actual application, not just a visual demonstration.
+
+==================================================
+1. GAME STORY AND CONCEPT
+==================================================
+
+STORY:
+
+The year is 2098.
+
+Humanity has lost almost all its digital history following a mysterious event known as THE GREAT ERASURE.
+
+Entire online communities have disappeared. Search engines have lost their memories. Digital libraries have become inaccessible. Anonymous communication networks have gone silent. Early artificial intelligence systems have forgotten their origins.
+
+An ancient digital preservation system called THE LAST ARCHIVE remains operational.
+
+The player becomes THE LAST ARCHIVIST, the final person capable of entering forgotten digital civilizations.
+
+The player's mission is to explore these civilizations, discover historical relics, investigate evidence, solve puzzles, reconstruct timelines, uncover the truth and restore lost digital worlds.
+
+The central gameplay loop is:
+
+EXPLORE → DISCOVER → INVESTIGATE → SOLVE → RECONSTRUCT → DECIDE → RESTORE.
+
+The story should be communicated through cinematic introductions, environmental storytelling, historical records, interactive terminals, discovered objects and meaningful player decisions.
+
+==================================================
+2. FIVE LOST DIGITAL CIVILIZATIONS
+==================================================
+
+Create an Archive Map containing five civilizations.
+
+1. FORUM KINGDOM
+   Old internet forums, online communities, conversations and shared knowledge.
+
+2. SEARCH EMPIRE
+   Search engines, information discovery and lost information.
+
+3. ARCHIVE REPUBLIC
+   Digital libraries, historical preservation and destroyed records.
+
+4. GHOST NETWORK
+   Anonymous communication, encrypted messages and hidden networks.
+
+5. FIRST AI NATION
+   Early artificial intelligence, synthetic memories and machine intelligence.
+
+DEVELOPMENT SCOPE:
+
+Forum Kingdom must be fully playable.
+
+The remaining four civilizations must appear on the Archive Map as locked chapters with descriptions and unlock conditions.
+
+Completing Forum Kingdom unlocks Search Empire.
+
+Do not waste development time creating five incomplete worlds. Deliver one polished, complete playable civilization first.
+
+Keep the architecture extensible so the remaining civilizations can be implemented later.
+
+==================================================
+3. VISUAL STYLE AND GRAPHICS
+==================================================
+
+Create a realistic, cinematic, futuristic cyber-archaeology visual style.
+
+The world must feel abandoned, mysterious, atmospheric and technologically advanced.
+
+COLOUR PALETTE:
+
+- Dark charcoal and black: abandoned environments.
+- Cyan and electric blue: active digital systems.
+- Purple: mystery and archive technology.
+- Red: corrupted systems.
+- Gold: important relics.
+- Green: restored structures.
+
+GRAPHICAL REQUIREMENTS:
+
+- Detailed 3D geometry.
+- Realistic materials.
+- Appropriate metallic and roughness properties.
+- Directional lighting.
+- Ambient lighting.
+- Point lights.
+- Emissive materials.
+- Environmental shadows where practical.
+- Atmospheric fog.
+- Floating dust particles.
+- Digital particle effects.
+- Flickering monitors.
+- Glowing holographic displays.
+- Electrical sparks.
+- Animated environmental objects.
+- Cinematic camera movements.
+- Appropriate reflections where performance permits.
+
+Avoid empty rooms and flat backgrounds.
+
+Each location must contain architecture, walkable floors, corridors, interactive objects, visual storytelling and identifiable landmarks.
+
+Do not use flat interface panels as a substitute for the actual 3D world.
+
+==================================================
+4. DOWNLOADED ASSET INTEGRATION
+==================================================
+
+The following assets have already been downloaded and should be uploaded into this project.
+
+CHARACTER:
+
+character.fbx
+
+ANIMATIONS:
+
+Idle.fbx
+Running.fbx
+Strut Walking.fbx
+Running(1).fbx
+
+ENVIRONMENT MODELS:
+
+model.glb
+model1.glb
+model2.glb
+
+IMPORTANT ASSET INSTRUCTIONS:
+
+First inspect the actual contents of every uploaded asset.
+
+For each GLB:
+- Inspect geometry.
+- Inspect dimensions.
+- Inspect materials.
+- Determine what the model represents.
+- Check whether it is suitable for an environment.
+- Determine its correct scale and orientation.
+
+For the character:
+- Inspect the mesh.
+- Inspect the armature.
+- Check skeleton structure.
+- Check materials and textures.
+- Determine the correct scale.
+
+For each FBX animation:
+- Inspect its contents.
+- Determine whether it contains a mesh, skeleton, animation or combination.
+- Identify animation clips.
+- Check compatibility with the character skeleton.
+
+Do not assume file contents based on filenames.
+
+Use the three GLB models wherever their actual appearance fits the environments.
+
+If additional environmental architecture is required, create it using procedural Three.js geometry, materials and lighting.
+
+Do not leave the uploaded models unused without a technical reason.
+
+If a particular FBX cannot be loaded directly in the browser, convert it into GLB/GLTF using an appropriate conversion workflow.
+
+Preserve original assets.
+
+==================================================
+5. MAIN CHARACTER — THE LAST ARCHIVIST
+==================================================
+
+Use character.fbx as the primary playable character.
+
+The character represents the Last Archivist.
+
+CHARACTER REQUIREMENTS:
+
+- Complete humanoid 3D character.
+- Natural body proportions.
+- Correct ground positioning.
+- Proper armature.
+- Appropriate materials.
+- Smooth rotation.
+- Realistic movement.
+- Correct collision boundaries.
+- No floating above the floor.
+- No passing through walls.
+- No broken limbs or distorted body parts.
+
+If technically appropriate, add a small glowing archive device or futuristic accessory without unnecessarily changing the original model.
+
+Do not substitute an unrelated default character.
+
+==================================================
+6. CHARACTER ANIMATION SYSTEM
+==================================================
+
+Use the supplied animation assets:
+
+Idle.fbx
+Strut Walking.fbx
+Running.fbx
+Running(1).fbx
+
+Implement these animation states:
+
+IDLE:
+The character stands naturally when not moving.
+
+WALKING:
+The character walks when normal movement keys are pressed.
+
+RUNNING:
+The character runs when Shift is held.
+
+INTERACTION:
+The character performs an appropriate interaction pose or animation.
+
+RELIC DISCOVERY:
+Play a discovery animation or cinematic sequence when collecting relics.
+
+INVESTIGATION:
+Use a suitable pose or interaction sequence when examining evidence.
+
+RESTORATION:
+Use an appropriate cinematic character sequence when activating the archive.
+
+ANIMATION REQUIREMENTS:
+
+- Use an appropriate animation mixer.
+- Implement smooth transitions.
+- Prevent simultaneous conflicting locomotion animations.
+- Ensure the character does not slide unnaturally.
+- Ensure animations do not break the skeleton.
+- Return to Idle when movement stops.
+- Use Walking for normal movement.
+- Use Running when Shift is held.
+
+CRITICAL SKELETON COMPATIBILITY:
+
+Check whether the downloaded animation files use the same skeleton or a compatible rig.
+
+If compatible, use them directly.
+
+If incompatible, use a suitable animation retargeting or conversion workflow.
+
+If full retargeting cannot be completed in time, implement a reliable fallback rather than displaying broken animations.
+
+The original playable character must perform the animations.
+
+Do not accidentally animate a separate imported character.
+
+==================================================
+7. THIRD-PERSON GAMEPLAY CONTROLS
+==================================================
+
+Implement a proper third-person camera and character controller.
+
+KEYBOARD:
+
+W — Forward.
+S — Backward.
+A — Left.
+D — Right.
+SHIFT — Run.
+E — Interact.
+SPACE — Jump, if implemented reliably.
+ESC — Pause.
+
+MOUSE:
+
+Rotate the camera.
+
+MOVEMENT:
+
+- Camera-relative movement.
+- Smooth acceleration.
+- Smooth deceleration.
+- Natural character rotation.
+- Correct ground positioning.
+- Collision detection.
+- No walking through walls.
+- No falling through floors.
+- No uncontrolled movement.
+
+CAMERA:
+
+- Follow the character smoothly.
+- Remain behind and slightly above the character.
+- Support mouse rotation.
+- Avoid clipping through walls.
+- Maintain comfortable distance.
+- Include a camera recenter option.
+- Avoid sudden camera jumps.
+
+Display an initial controls tutorial when the player starts the game.
+
+==================================================
+8. REALISTIC ENVIRONMENT — FORUM KINGDOM
+==================================================
+
+Forum Kingdom is the first fully playable civilization.
+
+It represents the early internet communities where people shared knowledge, discussed topics, created friendships and preserved information.
+
+Create a visually detailed abandoned digital city.
+
+GLOBAL ENVIRONMENT ELEMENTS:
+
+- Broken futuristic buildings.
+- Abandoned computer terminals.
+- Old computer screens.
+- Damaged server structures.
+- Glowing usernames.
+- Floating forum messages.
+- Broken digital signboards.
+- Corrupted information panels.
+- Cyan glowing pathways.
+- Purple ambient lighting.
+- Red corrupted objects.
+- Atmospheric fog.
+- Dust particles.
+- Environmental sound.
+
+Create five explorable locations.
+
+------------------------------------------
+LOCATION 1: FORGOTTEN FORUM
+------------------------------------------
+
+Create an abandoned online community environment.
+
+VISUAL ELEMENTS:
+
+- Old computer systems.
+- Broken monitors.
+- Abandoned desks.
+- Damaged walls.
+- Flickering computer screens.
+- Glowing forum messages.
+- Interactive terminals.
+- Dark corridors.
+- Cyan and purple lighting.
+
+GAMEPLAY:
+
+- Player enters the abandoned forum.
+- Learns movement and interaction.
+- Explores the environment.
+- Discovers the first historical record.
+- Collects the Forgotten Thread relic.
+
+------------------------------------------
+LOCATION 2: MEMBER GALLERY
+------------------------------------------
+
+Create a mysterious digital memory gallery.
+
+VISUAL ELEMENTS:
+
+- Floating profile photographs.
+- Holographic avatars.
+- Broken profile displays.
+- Digital memory fragments.
+- Interactive profile terminals.
+- Glowing display platforms.
+- Purple and cyan lighting.
+
+GAMEPLAY:
+
+- Explore former community member profiles.
+- Discover lost identities.
+- Collect the Broken Avatar.
+- Investigate historical profiles.
+
+------------------------------------------
+LOCATION 3: DISCUSSION HALL
+------------------------------------------
+
+Create a large abandoned digital auditorium.
+
+VISUAL ELEMENTS:
+
+- Large holographic discussion screens.
+- Broken seating.
+- Floating conversation records.
+- Corrupted historical displays.
+- Interactive archive terminals.
+- Large futuristic architecture.
+
+GAMEPLAY:
+
+- Examine historical conversations.
+- Discover conflicting records.
+- Collect the Archived Conversation.
+- Investigate the disagreement before the collapse.
+
+------------------------------------------
+LOCATION 4: MODERATOR ROOM
+------------------------------------------
+
+Create a dark futuristic control room.
+
+VISUAL ELEMENTS:
+
+- Server racks.
+- Multiple monitors.
+- Security terminals.
+- Red warning lights.
+- Moderator control panels.
+- Locked archive systems.
+- Corrupted digital logs.
+
+GAMEPLAY:
+
+- Discover the Lost Moderator Log.
+- Solve the encrypted message.
+- Discover evidence of deliberate record deletion.
+
+------------------------------------------
+LOCATION 5: FINAL ARCHIVE
+------------------------------------------
+
+Create a massive futuristic archive chamber.
+
+VISUAL ELEMENTS:
+
+- Large glowing archive core.
+- Circular platform.
+- Floating data fragments.
+- Damaged architecture.
+- Large holographic displays.
+- Corrupted red energy.
+- Cinematic lighting.
+- Interactive terminals.
+
+GAMEPLAY:
+
+- Discover the Final Community Post.
+- Reconstruct the timeline.
+- Activate the Truth Engine.
+- Decide what happened.
+- Restore Forum Kingdom.
+
+All five locations must look visually different.
+
+Connect them using corridors, doors, portals or appropriate scene transitions.
+
+==================================================
+9. RELIC COLLECTION SYSTEM
+==================================================
+
+Create five interactive 3D relics.
+
+1. Forgotten Thread.
+2. Broken Avatar.
+3. Archived Conversation.
+4. Lost Moderator Log.
+5. Final Community Post.
+
+Each relic must be represented by an actual 3D object, hologram or interactive environmental object.
+
+INTERACTION SEQUENCE:
+
+1. Player approaches relic.
+2. Relic becomes highlighted.
+3. Display PRESS E TO INSPECT.
+4. Player presses E.
+5. Camera moves closer.
+6. Relic rotates or emits a holographic effect.
+7. Historical description appears.
+8. Player selects COLLECT.
+9. Play discovery effect.
+10. Update Relic Journal.
+11. Award Archive Points.
+12. Mark relic collected.
+
+Prevent duplicate collection.
+
+Create a Relic Journal showing discovered and undiscovered relics.
+
+==================================================
+10. INVESTIGATION SYSTEM
+==================================================
+
+Create three major investigations.
+
+INVESTIGATION 1: THE COMMUNITY'S BEGINNING
+
+Reveal why Forum Kingdom was created and how its members shared knowledge.
+
+INVESTIGATION 2: THE DISAGREEMENT
+
+Reveal that a major internal disagreement occurred.
+
+INVESTIGATION 3: THE DISAPPEARANCE
+
+Reveal that important historical records disappeared before the community collapsed.
+
+Each investigation must contain:
+
+- Historical evidence.
+- Description.
+- Interactive inspection.
+- Conclusion.
+- Progress indicator.
+- Completion status.
+
+Maintain consistency with the main storyline.
+
+==================================================
+11. THREE INTERACTIVE PUZZLES
+==================================================
+
+PUZZLE 1: MISSING KNOWLEDGE
+
+Display:
+
+"The community was originally created to preserve ______."
+
+Options:
+
+A. Wealth.
+B. Shared knowledge.
+C. Personal information.
+D. Entertainment.
+
+Correct answer: SHARED KNOWLEDGE.
+
+PUZZLE 2: CONFLICTING RECORDS
+
+Record A:
+
+"The community members voluntarily abandoned the platform."
+
+Record B:
+
+"Important historical records were mysteriously deleted."
+
+Allow the player to compare both records and select a conclusion identifying the contradiction.
+
+PUZZLE 3: ENCRYPTED MESSAGE
+
+Display:
+
+FODIPEF UIF BSDIJWF
+
+Clue:
+
+Every letter has been shifted forward by one alphabet position.
+
+The player must shift every letter backward by one.
+
+Correct answer:
+
+ENCODE THE ARCHIVE.
+
+Provide an input field and Submit button.
+
+Allow retries.
+
+Provide clear success and failure feedback.
+
+Only mark puzzles completed after correct solutions.
+
+==================================================
+12. TIMELINE RECONSTRUCTION
+==================================================
+
+Create an interactive holographic timeline.
+
+The player must arrange four events in the correct order.
+
+Correct order:
+
+1. Forum Kingdom was established.
+2. A major internal disagreement occurred.
+3. Important historical records disappeared.
+4. The community collapsed.
+
+Allow the player to select and rearrange events.
+
+Display a Submit button.
+
+When correct:
+
+- Timeline illuminates.
+- Historical records are reconstructed.
+- Success animation plays.
+- Mission completion is recorded.
+
+==================================================
+13. TRUTH ENGINE
+==================================================
+
+The Truth Engine is the central mystery.
+
+Present two theories.
+
+THEORY A: VOLUNTARY ABANDONMENT
+
+The community members gradually lost interest and abandoned the platform.
+
+THEORY B: DELIBERATE ERASURE
+
+Someone deliberately deleted important historical records, contributing to the collapse.
+
+Use deterministic evidence scoring.
+
+EVIDENCE:
+
+Forgotten Thread:
+A +1
+B +1
+
+Broken Avatar:
+A +1
+B +1
+
+Archived Conversation:
+A +2
+B +1
+
+Lost Moderator Log:
+A +0
+B +3
+
+Final Community Post:
+A +0
+B +3
+
+Display:
+
+- Collected evidence.
+- Theory A score.
+- Theory B score.
+- Evidence supporting both theories.
+- Evidence strength.
+
+Allow the player to select a final conclusion.
+
+Explain whether the player's choice is supported by the evidence.
+
+The system must work locally and deterministically.
+
+Do not use random results or pretend to call an external AI service.
+
+==================================================
+14. FORUM KINGDOM RESTORATION CINEMATIC
+==================================================
+
+This must be one of the most visually impressive sequences.
+
+After the Truth Engine, the player activates the central archive.
+
+RESTORATION SEQUENCE:
+
+1. Camera focuses on the central archive.
+2. Archive begins glowing.
+3. Digital energy spreads through the chamber.
+4. Corrupted red objects disappear.
+5. Broken structures reconstruct.
+6. Floating fragments return to their original positions.
+7. Cyan and blue lights activate.
+8. Historical records reappear.
+9. Buildings and displays become operational.
+10. Cinematic camera pulls back to reveal the restored civilization.
+
+Display:
+
+FORUM KINGDOM RESTORED.
+
+Unlock SEARCH EMPIRE.
+
+Use particles, lighting, object animations, sound and cinematic camera movement.
+
+Do not replace this sequence with a simple success message.
+
+==================================================
+15. MISSIONS AND PROGRESSION
+==================================================
+
+Create eight missions.
+
+MISSION 1: THE BEGINNING
+Enter Forum Kingdom.
+
+MISSION 2: LOST MEMORIES
+Explore the locations.
+
+MISSION 3: FORGOTTEN RELICS
+Collect five relics.
+
+MISSION 4: HIDDEN HISTORY
+Complete three investigations.
+
+MISSION 5: THE MISSING TRUTH
+Solve three puzzles.
+
+MISSION 6: RECONSTRUCT HISTORY
+Complete timeline reconstruction.
+
+MISSION 7: THE TRUTH ENGINE
+Evaluate evidence and choose a theory.
+
+MISSION 8: RESTORE THE KINGDOM
+Restore Forum Kingdom.
+
+ARCHIVE POINTS:
+
+- Relic collection: 20 points each.
+- Investigation: 30 points each.
+- Puzzle: 40 points each.
+- Timeline: 50 points.
+- Truth Engine: 60 points.
+- Restoration: 100 points.
+
+Award points only once for each activity.
+
+Display mission progress, remaining objectives and total points.
+
+==================================================
+16. GAME INTERFACE AND SCREENS
+==================================================
+
+Create a professional adventure-game interface.
+
+SCREEN 1: MAIN MENU
+
+- THE LAST ARCHIVE title.
+- Cinematic 3D background.
+- New Game.
+- Continue.
+- Settings.
+- Credits.
+
+SCREEN 2: INTRODUCTION
+
+Present the Great Erasure cinematic with atmospheric sound and storytelling.
+
+SCREEN 3: ARCHIVE MAP
+
+Display five civilizations.
+
+Forum Kingdom: Playable.
+
+Search Empire: Locked until Forum Kingdom is restored.
+
+Archive Republic: Locked.
+
+Ghost Network: Locked.
+
+First AI Nation: Locked.
+
+SCREEN 4: GAMEPLAY HUD
+
+Display:
+
+- Current mission.
+- Relic counter.
+- Archive Points.
+- Interaction prompt.
+- Pause button.
+- Optional navigation indicator.
+
+Keep the HUD minimal.
+
+SCREEN 5: RELIC JOURNAL
+
+Display all relics and their discovery status.
+
+SCREEN 6: MISSION TRACKER
+
+Display current objectives and progress.
+
+SCREEN 7: INVESTIGATION INTERFACE
+
+Display historical records and evidence.
+
+SCREEN 8: PUZZLE INTERFACE
+
+Display interactive puzzles.
+
+SCREEN 9: TIMELINE
+
+Allow rearrangement of events.
+
+SCREEN 10: TRUTH ENGINE
+
+Display evidence scores and theory selection.
+
+SCREEN 11: RESTORATION
+
+Play the restoration cinematic.
+
+SCREEN 12: ENDING
+
+Display:
+
+- Forum Kingdom restored.
+- Total Archive Points.
+- Relics recovered.
+- Investigations completed.
+- Puzzles solved.
+- Final conclusion.
+- Search Empire unlocked.
+
+Provide navigation back to the Archive Map.
+
+==================================================
+17. AUDIO AND SOUND DESIGN
+==================================================
+
+Implement a complete audio management system.
+
+Use suitable legally usable sound assets.
+
+Required audio:
+
+AMBIENT:
+
+- Low atmospheric wind.
+- Digital background ambience.
+- Electrical humming.
+- Distant environmental sounds.
+
+PLAYER:
+
+- Walking footsteps.
+- Running footsteps.
+- Interaction sounds.
+
+ENVIRONMENT:
+
+- Flickering electrical sounds.
+- Server room humming.
+- Digital glitches.
+- Terminal activation.
+- Door opening.
+
+GAMEPLAY:
+
+- Relic discovery.
+- Puzzle success.
+- Puzzle failure.
+- Investigation completion.
+- Timeline completion.
+- Archive activation.
+
+CINEMATIC:
+
+- Main menu music.
+- Introduction music.
+- Mystery atmosphere.
+- Truth Engine sound.
+- Restoration music.
+
+AUDIO REQUIREMENTS:
+
+- Appropriate volume levels.
+- No repeated overlapping sound loops.
+- Separate music and effects volume.
+- Mute controls.
+- Settings interface.
+- Start audio after user interaction where browser policies require it.
+
+If an audio asset is missing, provide a suitable fallback rather than creating broken references.
+
+Do not claim that unavailable audio files have been integrated.
+
+==================================================
+18. SAVE AND PROGRESSION SYSTEM
+==================================================
+
+Implement browser Local Storage.
+
+Persist:
+
+- Player progress.
+- Current location.
+- Player position where practical.
+- Collected relics.
+- Completed missions.
+- Investigation results.
+- Puzzle results.
+- Timeline completion.
+- Truth Engine decision.
+- Archive Points.
+- Unlocked civilizations.
+- Audio settings.
+- Graphics settings.
+
+Provide:
+
+NEW GAME.
+CONTINUE.
+SAVE GAME.
+RESET PROGRESS.
+
+Ask for confirmation before resetting progress.
+
+The game must safely handle missing or corrupted save data.
+
+==================================================
+19. SPECIAL HACKATHON MECHANISM
+==================================================
+
+The organisers will announce a special mechanism at 3 PM.
+
+Prepare a separate, extensible system for integrating it.
+
+Do not invent or assume the mechanism.
+
+When the actual announcement is provided, integrate it into the gameplay in a meaningful way.
+
+It must be functional and visible to the player.
+
+Do not merely display it as a decorative label.
+
+Preserve existing game functionality.
+
+==================================================
+20. TECHNICAL STACK
+==================================================
+
+Use:
+
+- React.
+- TypeScript.
+- Vite.
+- Three.js.
+- React Three Fiber.
+- Drei.
+- Tailwind CSS.
+- GLB/GLTF assets.
+- Local Storage.
+
+Use a maintainable component-based architecture.
+
+Suggested organisation:
+
+src/
+  components/
+    MainMenu/
+    GameHUD/
+    MissionTracker/
+    RelicJournal/
+    PauseMenu/
+
+  game/
+    Player/
+    Camera/
+    Controls/
+    Environments/
+    Interactions/
+    Relics/
+    Puzzles/
+    Missions/
+
+  systems/
+    SaveSystem/
+    ProgressSystem/
+    InvestigationSystem/
+    TruthEngine/
+
+  data/
+  audio/
+  App.tsx
+
+Keep the implementation simple and maintainable.
+
+Avoid unnecessary dependencies and duplicate systems.
+
+==================================================
+21. PERFORMANCE AND OPTIMISATION
+==================================================
+
+Optimise for modern desktop browsers.
+
+Requirements:
+
+- Efficient 3D model loading.
+- Compressed assets where possible.
+- Appropriate texture sizes.
+- Controlled particle counts.
+- Efficient lighting.
+- Reasonable shadow quality.
+- Smooth animation updates.
+- Scene-based asset loading.
+- Proper resource disposal.
+- Avoid loading all civilizations simultaneously.
+- Avoid unnecessary rendering work.
+
+The game should run on a typical laptop.
+
+If graphics performance is low, provide a lower-quality setting.
+
+==================================================
+22. TESTING AND ERROR HANDLING
+==================================================
+
+Test the actual implementation.
+
+Verify:
+
+1. Main menu works.
+2. New Game works.
+3. Continue works.
+4. Character loads.
+5. Character movement works.
+6. Camera follows correctly.
+7. Idle animation works.
+8. Walking animation works.
+9. Running animation works.
+10. Collision works.
+11. Locations load.
+12. Relics can be collected.
+13. Relic Journal updates.
+14. Investigations work.
+15. All three puzzles work.
+16. Timeline reconstruction works.
+17. Truth Engine works.
+18. Restoration cinematic works.
+19. Search Empire unlocks.
+20. Save and Continue work.
+21. Audio controls work.
+22. No major browser console errors occur.
+
+Fix errors before considering a feature complete.
+
+Never claim an untested feature works.
+
+==================================================
+23. DEVELOPMENT PRIORITIES
+==================================================
+
+This is a 12-hour hackathon.
+
+Prioritise implementation in this order.
+
+PRIORITY 1:
+- 3D scene.
+- Character.
+- Third-person controls.
+- Camera.
+- Environment.
+- Basic animations.
+
+PRIORITY 2:
+- Five locations.
+- Interactions.
+- Relic collection.
+- Mission progression.
+
+PRIORITY 3:
+- Investigations.
+- Puzzles.
+- Timeline.
+- Truth Engine.
+
+PRIORITY 4:
+- Restoration cinematic.
+- Audio.
+- Save system.
+- Interface.
+
+PRIORITY 5:
+- Visual polish.
+- Performance improvements.
+- Additional environmental effects.
+
+Do not spend the entire development period building the title screen.
+
+Do not create beautiful environments with no working gameplay.
+
+If time is limited, simplify secondary effects before removing core gameplay.
+
+==================================================
+24. GITHUB AND DEPLOYMENT
+==================================================
+
+Keep the project organised and ready for GitHub synchronisation.
+
+Requirements:
+
+- Clean source code.
+- Meaningful filenames.
+- No unnecessary temporary files.
+- README documentation.
+- Installation instructions.
+- Asset attribution.
+- Disclosure of significant AI assistance.
+- No exposed API keys or secrets.
+- Successful production build.
+
+Prepare the application for Vercel deployment.
+
+The final deployed URL must be publicly accessible.
+
+Test the actual hosted game.
+
+==================================================
+25. FINAL QUALITY REQUIREMENTS
+==================================================
+
+The finished product must:
+
+- Be a real browser-based 3D adventure game.
+- Use the uploaded character wherever technically possible.
+- Use the downloaded animations where compatible.
+- Use the uploaded GLB environment assets appropriately.
+- Have a functioning third-person camera.
+- Have working player movement.
+- Have working idle, walking and running animation states.
+- Have detailed, explorable environments.
+- Include all five Forum Kingdom locations.
+- Include five collectible relics.
+- Include three investigations.
+- Include three functional puzzles.
+- Include timeline reconstruction.
+- Include a working Truth Engine.
+- Include a cinematic restoration.
+- Unlock Search Empire.
+- Save player progress.
+- Include working audio.
+- Integrate the special mechanism after its announcement.
+- Build successfully.
+- Deploy successfully.
+
+==================================================
+26. FINAL IMPLEMENTATION INSTRUCTIONS
+==================================================
+
+Begin by examining the uploaded files and the existing project.
+
+Do not assume the contents of any uploaded file.
+
+Inspect the character, animation and GLB models.
+
+Determine the best technical integration approach.
+
+Then implement the game.
+
+Build the actual playable application.
+
+Do not stop after creating a project structure or mockup.
+
+Prioritise working functionality.
+
+Use the uploaded assets wherever suitable.
+
+If a particular asset cannot be integrated, explain why and use the closest reliable fallback without silently replacing the main character.
+
+Make ordinary technical decisions independently.
+
+Keep the storyline and gameplay consistent.
+
+Test the actual game.
+
+Fix broken interactions and major errors.
+
+Prepare the project for GitHub and deployment.
+
+FINAL OBJECTIVE:
+
+Create an immersive, realistic, atmospheric third-person 3D adventure in which the player explores the forgotten digital civilization of Forum Kingdom, discovers lost relics, investigates historical evidence, solves mysteries, reconstructs history and restores the civilization.
+
+THE LAST ARCHIVE.
+
+EVERY FORGOTTEN WORLD HAS A STORY.
+
+EVERY LOST MEMORY DESERVES TO BE FOUND.
