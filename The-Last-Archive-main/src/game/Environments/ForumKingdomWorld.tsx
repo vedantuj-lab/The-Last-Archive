@@ -480,16 +480,95 @@ export const ForumKingdomWorld: React.FC = () => {
     };
   }, [restored]);
 
+const StreetLightPost: React.FC<{ position: [number, number, number]; accentColor?: string }> = ({
+  position,
+  accentColor = '#22d3ee',
+}) => {
+  return (
+    <group position={position}>
+      {/* Light Pole */}
+      <mesh position={[0, 2.2, 0]} castShadow>
+        <cylinderGeometry args={[0.08, 0.12, 4.4, 8]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.85} />
+      </mesh>
+      {/* Arm Extension */}
+      <mesh position={[0.4, 4.2, 0]} rotation={[0, 0, -Math.PI / 6]} castShadow>
+        <boxGeometry args={[1.0, 0.08, 0.08]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.3} metalness={0.9} />
+      </mesh>
+      {/* Light Fixture */}
+      <mesh position={[0.8, 4.0, 0]}>
+        <sphereGeometry args={[0.18, 16, 16]} />
+        <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.5} />
+      </mesh>
+      <pointLight position={[0.8, 3.8, 0]} color={accentColor} intensity={2.2} distance={12} />
+    </group>
+  );
+};
+
+const CityPerimeterWall: React.FC = () => {
+  return (
+    <group>
+      {/* North Wall */}
+      <mesh position={[0, 6, -92]} castShadow receiveShadow>
+        <boxGeometry args={[184, 12, 4]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.7} metalness={0.5} />
+      </mesh>
+      {/* South Wall */}
+      <mesh position={[0, 6, 42]} castShadow receiveShadow>
+        <boxGeometry args={[184, 12, 4]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.7} metalness={0.5} />
+      </mesh>
+      {/* West Wall */}
+      <mesh position={[-92, 6, -25]} rotation={[0, Math.PI / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[138, 12, 4]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.7} metalness={0.5} />
+      </mesh>
+      {/* East Wall */}
+      <mesh position={[92, 6, -25]} rotation={[0, Math.PI / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[138, 12, 4]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.7} metalness={0.5} />
+      </mesh>
+    </group>
+  );
+};
+
 const WorldGround: React.FC<{ restored: boolean }> = ({ restored }) => {
   return (
     <group>
-      {/* Continuous 180m x 180m Dark Cyber Terrain Floor */}
-      <mesh position={[0, -0.22, -20]} receiveShadow>
-        <boxGeometry args={[180, 0.4, 180]} />
-        <meshStandardMaterial color="#080d1a" roughness={0.88} metalness={0.15} />
+      {/* Continuous 180m x 180m Dark Metallic Cyber Terrain Floor */}
+      <mesh position={[0, -0.22, -25]} receiveShadow>
+        <boxGeometry args={[184, 0.4, 138]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.65} metalness={0.35} />
       </mesh>
-      {/* Subtle cyber grid overlay */}
-      <gridHelper args={[180, 90, '#0e7490', '#0a101d']} position={[0, -0.01, -20]} />
+
+      {/* Sidewalk Plazas for Districts */}
+      {/* District 01 Forum Plaza Floor */}
+      <mesh position={[0, -0.01, 12]} receiveShadow>
+        <boxGeometry args={[32, 0.08, 36]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.55} metalness={0.5} />
+      </mesh>
+      {/* District 02 Gallery Concourse Floor */}
+      <mesh position={[-22, -0.01, -8]} receiveShadow>
+        <boxGeometry args={[32, 0.08, 28]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.55} metalness={0.5} />
+      </mesh>
+      {/* District 03 Discussion Hall Plaza Floor */}
+      <mesh position={[22, -0.01, -8]} receiveShadow>
+        <boxGeometry args={[32, 0.08, 28]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.55} metalness={0.5} />
+      </mesh>
+
+      {/* Streetlamps outlining the city streetscape */}
+      <StreetLightPost position={[-6, 0, 18]} accentColor="#22d3ee" />
+      <StreetLightPost position={[6, 0, 18]} accentColor="#22d3ee" />
+      <StreetLightPost position={[-20, 0, -2]} accentColor="#a855f7" />
+      <StreetLightPost position={[20, 0, -2]} accentColor="#38bdf8" />
+      <StreetLightPost position={[-14, 0, -24]} accentColor="#ef4444" />
+      <StreetLightPost position={[0, 0, -42]} accentColor="#f59e0b" />
+
+      {/* Perimeter City Walls */}
+      <CityPerimeterWall />
     </group>
   );
 };
