@@ -1,0 +1,12 @@
+{
+  "name": "the-last-archive-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm run dev --prefix The-Last-Archive-main",
+    "build": "npm run build --prefix The-Last-Archive-main",
+    "preview": "npm run preview --prefix The-Last-Archive-main",
+    "lint": "npm run lint --prefix The-Last-Archive-main",
+    "start": "npm run dev --prefix The-Last-Archive-main"
+  }
+}
