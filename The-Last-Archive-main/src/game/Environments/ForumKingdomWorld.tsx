@@ -10,6 +10,18 @@ import {
 import { useGame } from '../../systems/GameStore';
 import { EnvironmentModelSlot } from './EnvironmentModelSlot';
 
+const floorMaterial = new THREE.MeshStandardMaterial({
+  color: '#0d1320',
+  roughness: 0.78,
+  metalness: 0.28,
+});
+
+const wallMaterial = new THREE.MeshStandardMaterial({
+  color: '#111827',
+  roughness: 0.65,
+  metalness: 0.45,
+});
+
 function createHoloTexture(
   title: string,
   lines: string[],
@@ -468,36 +480,209 @@ export const ForumKingdomWorld: React.FC = () => {
     };
   }, [restored]);
 
-  const floorMaterial = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#0d1320',
-        roughness: 0.78,
-        metalness: 0.28,
-      }),
-    []
+const WorldGround: React.FC<{ restored: boolean }> = ({ restored }) => {
+  return (
+    <group>
+      {/* Continuous 180m x 180m Dark Cyber Terrain Floor */}
+      <mesh position={[0, -0.22, -20]} receiveShadow>
+        <boxGeometry args={[180, 0.4, 180]} />
+        <meshStandardMaterial color="#080d1a" roughness={0.88} metalness={0.15} />
+      </mesh>
+      {/* Subtle cyber grid overlay */}
+      <gridHelper args={[180, 90, '#0e7490', '#0a101d']} position={[0, -0.01, -20]} />
+    </group>
   );
+};
 
-  const wallMaterial = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#111827',
-        roughness: 0.65,
-        metalness: 0.45,
-      }),
-    []
+const MainRoad: React.FC<{
+  position: [number, number, number];
+  size: [number, number, number];
+  rotationY?: number;
+  label?: string;
+  accentColor?: string;
+}> = ({ position, size, rotationY = 0, label, accentColor = '#22d3ee' }) => {
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Main Road Surface */}
+      <mesh position={[0, -0.04, 0]} receiveShadow castShadow>
+        <boxGeometry args={[size[0], 0.12, size[2]]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.5} metalness={0.65} />
+      </mesh>
+      {/* Raised Slate Curb Borders */}
+      <mesh position={[-size[0] / 2 - 0.12, 0.02, 0]} castShadow>
+        <boxGeometry args={[0.24, 0.2, size[2]]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.8} />
+      </mesh>
+      <mesh position={[size[0] / 2 + 0.12, 0.02, 0]} castShadow>
+        <boxGeometry args={[0.24, 0.2, size[2]]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.8} />
+      </mesh>
+      {/* Embedded Central Directional Arrow Strip */}
+      <mesh position={[0, 0.025, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.32, size[2] * 0.85]} />
+        <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.2} />
+      </mesh>
+    </group>
   );
+};
 
-  const trimColor = restored
-    ? '#10b981'
-    : state.dominoState.corruptionLevel > 50
-      ? '#ef4444'
-      : '#06b6d4';
+const FuturisticBridge: React.FC<{
+  position: [number, number, number];
+  length: number;
+  width?: number;
+  rotationY?: number;
+  accentColor?: string;
+}> = ({ position, length, width = 4.2, rotationY = 0, accentColor = '#38bdf8' }) => {
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Bridge Deck */}
+      <mesh position={[0, -0.05, 0]} receiveShadow castShadow>
+        <boxGeometry args={[width, 0.22, length]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.35} metalness={0.85} />
+      </mesh>
+      {/* Side Safety Railings */}
+      <mesh position={[-width / 2 - 0.1, 0.45, 0]} castShadow>
+        <boxGeometry args={[0.15, 0.8, length]} />
+        <meshStandardMaterial color="#334155" roughness={0.3} metalness={0.9} />
+      </mesh>
+      <mesh position={[width / 2 + 0.1, 0.45, 0]} castShadow>
+        <boxGeometry args={[0.15, 0.8, length]} />
+        <meshStandardMaterial color="#334155" roughness={0.3} metalness={0.9} />
+      </mesh>
+      {/* Glowing Stanchion Lights */}
+      {[-length / 3, 0, length / 3].map((z, idx) => (
+        <group key={`stanchion_${idx}`} position={[0, 0.85, z]}>
+          <mesh position={[-width / 2 - 0.1, 0, 0]}>
+            <sphereGeometry args={[0.12, 12, 12]} />
+            <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.0} />
+          </mesh>
+          <mesh position={[width / 2 + 0.1, 0, 0]}>
+            <sphereGeometry args={[0.12, 12, 12]} />
+            <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.0} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
 
-  const isCorruptedState = state.dominoState.corruptionLevel >= 45 && !restored;
+const DirectionalSign: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  textLeft: string;
+  textRight: string;
+  accentColor?: string;
+}> = ({ position, rotationY = 0, textLeft, textRight, accentColor = '#22d3ee' }) => {
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Sign Post */}
+      <mesh position={[0, 1.8, 0]} castShadow>
+        <cylinderGeometry args={[0.1, 0.12, 3.6, 8]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.8} />
+      </mesh>
+      {/* Signboard Panel */}
+      <mesh position={[0, 3.2, 0]}>
+        <boxGeometry args={[2.8, 0.8, 0.1]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.2} metalness={0.9} />
+      </mesh>
+      <mesh position={[0, 3.2, 0.06]}>
+        <boxGeometry args={[2.6, 0.65, 0.02]} />
+        <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.4} />
+      </mesh>
+    </group>
+  );
+};
+
+const SecurityGate: React.FC<{
+  position: [number, number, number];
+  unlocked: boolean;
+  label: string;
+}> = ({ position, unlocked, label }) => {
+  const laserColor = unlocked ? '#10b981' : '#ef4444';
+
+  return (
+    <group position={position}>
+      {/* Left Gate Pillar */}
+      <mesh position={[-2.4, 2.2, 0]} castShadow>
+        <boxGeometry args={[0.6, 4.4, 0.6]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.8} />
+      </mesh>
+      {/* Right Gate Pillar */}
+      <mesh position={[2.4, 2.2, 0]} castShadow>
+        <boxGeometry args={[0.6, 4.4, 0.6]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.8} />
+      </mesh>
+      {/* Gate Top Arch */}
+      <mesh position={[0, 4.2, 0]} castShadow>
+        <boxGeometry args={[5.4, 0.5, 0.6]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.3} metalness={0.85} />
+      </mesh>
+      {/* Laser Barrier Beams (Active when locked, retracted when unlocked) */}
+      {!unlocked && (
+        <group position={[0, 2.0, 0]}>
+          {[0.8, 1.6, 2.4, 3.2].map((y, idx) => (
+            <mesh key={`laser_${idx}`} position={[0, y - 2.0, 0]}>
+              <cylinderGeometry args={[0.04, 0.04, 4.2, 8]} />
+              <meshBasicMaterial color={laserColor} />
+            </mesh>
+          ))}
+          <pointLight color={laserColor} intensity={3.0} distance={6} />
+        </group>
+      )}
+    </group>
+  );
+};
 
   return (
     <group>
+      {/* Continuous Dark Cyber Terrain Floor */}
+      <WorldGround restored={restored} />
+
+      {/* 3D Main Roads & Elevated Bridges Connecting All 5 Sectors */}
+      {/* Main Road: Forgotten Forum (Sector 1) -> Central Junction */}
+      <MainRoad position={[0, 0, 12]} size={[5.4, 0.12, 28]} accentColor="#22d3ee" />
+
+      {/* Futuristic Bridge: Central Junction -> Member Gallery (Sector 2 West) */}
+      <FuturisticBridge position={[-16, 0, 0]} length={18} rotationY={Math.PI / 2} accentColor="#a855f7" />
+
+      {/* Futuristic Bridge: Central Junction -> Discussion Hall (Sector 3 East) */}
+      <FuturisticBridge position={[16, 0, 0]} length={18} rotationY={Math.PI / 2} accentColor="#38bdf8" />
+
+      {/* North-West Corridor Road: Central Junction -> Moderator Room (Sector 4) */}
+      <MainRoad position={[-12, 0, -20]} size={[4.8, 0.12, 22]} rotationY={Math.PI / 4} accentColor="#ef4444" />
+
+      {/* Central Sanctum Elevated Bridge: Central Junction -> Final Archive (Sector 5) */}
+      <FuturisticBridge position={[0, 0, -48]} length={32} width={5.2} accentColor="#f59e0b" />
+
+      {/* 3D Directional Signposts at Major Intersections */}
+      <DirectionalSign
+        position={[0, 0, 0]}
+        textLeft="◄ MEMBER GALLERY"
+        textRight="DISCUSSION HALL ►"
+        accentColor="#22d3ee"
+      />
+      <DirectionalSign
+        position={[-8, 0, -12]}
+        rotationY={Math.PI / 4}
+        textLeft="▲ MODERATOR ROOM"
+        textRight="FINAL ARCHIVE ►"
+        accentColor="#ef4444"
+      />
+
+      {/* Physical Security Laser Gates */}
+      {/* Gate to Moderator Room (Unlocked after Mission 3 or Domino passage) */}
+      <SecurityGate
+        position={[-16, 0, -28]}
+        unlocked={state.visitedLocations.includes('moderator_room') || state.dominoState.unlockedPassages.length > 0}
+        label="MODERATOR ROOM GATE"
+      />
+      {/* Gate to Final Archive Sanctum (Unlocked after Timeline & Truth Engine) */}
+      <SecurityGate
+        position={[0, 0, -36]}
+        unlocked={state.timelineCompleted && Boolean(state.truthEngineChoice)}
+        label="FINAL ARCHIVE CORE GATE"
+      />
+
       {/* ============================================================ */}
       {/* SECTOR 1: FORGOTTEN FORUM (Robot Workshop Hangar model.glb) */}
       {/* ============================================================ */}

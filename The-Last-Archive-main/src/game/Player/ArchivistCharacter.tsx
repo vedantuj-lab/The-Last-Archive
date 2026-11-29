@@ -28,29 +28,29 @@ const _moveDir = new THREE.Vector3();
 const _worldUp = new THREE.Vector3(0, 1, 0);
 
 function isInsideWalkable(x: number, z: number): boolean {
-  // Outer perimeter limits for 5-sector complex
-  if (z > 35.2 || z < -58.2) return false;
-  if (x < -35.2 || x > 35.2) return false;
+  // Outer perimeter limits for 5-sector continuous open world
+  if (z > 35.2 || z < -85.2) return false;
+  if (x < -36.2 || x > 36.2) return false;
 
-  // Sector 1 (Forgotten Forum): x in [-13.5, 13.5], z in [12.0, 35.2]
-  if (z >= 12.0) {
-    return x >= -13.5 && x <= 13.5;
+  // Sector 1 (Forgotten Forum): x in [-14.5, 14.5], z in [10.0, 35.2]
+  if (z >= 10.0) {
+    return x >= -14.5 && x <= 14.5;
   }
 
-  // Sector 2 (Member Gallery): x in [-35.2, -10.5], z in [-12.5, 12.0]
-  // Sector 3 (Discussion Hall): x in [10.5, 35.2], z in [-12.5, 12.0]
-  // Central Junction / Spine: x in [-11.5, 11.5], z in [-33.0, 12.0]
-  if (z >= -33.0) {
-    if (x >= -11.8 && x <= 11.8) return true;
-    if (x <= -10.5 && z >= -12.5 && z <= 12.0) return true;
-    if (x >= 10.5 && z >= -12.5 && z <= 12.0) return true;
-    // Sector 4 (Moderator Room): x in [-25.5, -6.0], z in [-33.0, -16.0]
-    if (x >= -25.5 && x <= -6.0 && z >= -33.0 && z <= -16.0) return true;
+  // Sector 2 (Member Gallery): x in [-36.2, -10.5], z in [-14.5, 12.0]
+  // Sector 3 (Discussion Hall): x in [10.5, 36.2], z in [-14.5, 12.0]
+  // Central Junction / Spine: x in [-12.5, 12.5], z in [-35.0, 12.0]
+  if (z >= -35.0) {
+    if (x >= -12.5 && x <= 12.5) return true;
+    if (x <= -10.5 && z >= -14.5 && z <= 12.0) return true;
+    if (x >= 10.5 && z >= -14.5 && z <= 12.0) return true;
+    // Sector 4 (Moderator Room): x in [-28.5, -4.0], z in [-35.0, -14.0]
+    if (x >= -28.5 && x <= -4.0 && z >= -35.0 && z <= -14.0) return true;
     return false;
   }
 
-  // Sector 5 (Final Archive Sanctum): x in [-13.5, 13.5], z in [-58.2, -32.0]
-  return x >= -13.5 && x <= 13.5;
+  // Sector 5 (Final Archive Sanctum & Bridge): x in [-14.5, 14.5], z in [-85.2, -35.0]
+  return x >= -14.5 && x <= 14.5;
 }
 
 function hitsObstacle(x: number, z: number): boolean {

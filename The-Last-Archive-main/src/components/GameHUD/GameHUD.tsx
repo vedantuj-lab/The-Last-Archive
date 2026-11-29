@@ -25,6 +25,51 @@ const simulateKey = (code: string, pressed: boolean) => {
   window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
 };
 
+const WorldNavigationMap: React.FC<{
+  playerPos: { x: number; z: number };
+  currentLocId: string;
+}> = ({ playerPos, currentLocId }) => {
+  // Map world coords (x: -36..36, z: -80..35) to 2D SVG canvas (120x150)
+  const mapX = ((playerPos.x + 38) / 76) * 110 + 5;
+  const mapY = ((playerPos.z + 82) / 120) * 140 + 5;
+
+  return (
+    <div className="pointer-events-auto relative hidden md:block h-36 w-32 rounded-xl border border-cyan-500/35 bg-[#090e1a]/92 p-2 shadow-xl backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-slate-800 pb-1 text-[10px] font-mono text-cyan-400">
+        <span>RADAR MAP</span>
+        <span>2098</span>
+      </div>
+      <svg className="h-28 w-28 mx-auto mt-1" viewBox="0 0 120 150">
+        {/* Background Grid Lines */}
+        <line x1="10" y1="10" x2="110" y2="10" stroke="#1e293b" strokeWidth="1" />
+        <line x1="10" y1="75" x2="110" y2="75" stroke="#1e293b" strokeWidth="1" />
+        <line x1="60" y1="10" x2="60" y2="140" stroke="#1e293b" strokeWidth="1" />
+
+        {/* 3D Road Network Paths */}
+        <line x1="60" y1="140" x2="60" y2="75" stroke="#0e7490" strokeWidth="3" />
+        <line x1="20" y1="75" x2="100" y2="75" stroke="#0e7490" strokeWidth="3" />
+        <line x1="60" y1="75" x2="35" y2="40" stroke="#0e7490" strokeWidth="2" />
+        <line x1="60" y1="75" x2="60" y2="15" stroke="#0e7490" strokeWidth="3" />
+
+        {/* 5 Sector Nodes */}
+        {/* Sector 1: Forgotten Forum */}
+        <rect x="48" y="125" width="24" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'forgotten_forum' ? '#22d3ee' : '#334155'} strokeWidth="1.5" />
+        {/* Sector 2: Member Gallery */}
+        <rect x="10" y="65" width="22" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'member_gallery' ? '#a855f7' : '#334155'} strokeWidth="1.5" />
+        {/* Sector 3: Discussion Hall */}
+        <rect x="88" y="65" width="22" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'discussion_hall' ? '#38bdf8' : '#334155'} strokeWidth="1.5" />
+        {/* Sector 4: Moderator Room */}
+        <rect x="25" y="30" width="20" height="18" rx="3" fill="#0f172a" stroke={currentLocId === 'moderator_room' ? '#ef4444' : '#334155'} strokeWidth="1.5" />
+        {/* Sector 5: Final Archive */}
+        <rect x="46" y="5" width="28" height="22" rx="3" fill="#0f172a" stroke={currentLocId === 'final_archive' ? '#f59e0b' : '#334155'} strokeWidth="1.5" />
+
+        {/* Real-Time Player Position Marker */}
+        <circle cx={Math.max(8, Math.min(112, mapX))} cy={Math.max(8, Math.min(142, mapY))} r="3.5" fill="#fde047" className="animate-pulse" />
+      </svg>
+    </div>
+  );
+};
+
 export const GameHUD: React.FC = () => {
   const {
     state,
@@ -33,6 +78,7 @@ export const GameHUD: React.FC = () => {
     restorationCinematicActive,
     restorationStage,
     toasts,
+    playerTransformRef,
     openModal,
     setScreen,
     triggerInteractable,
@@ -74,57 +120,64 @@ export const GameHUD: React.FC = () => {
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-4 md:p-6">
       {/* Top Bar: Minimal HUD */}
       <div className="flex items-start justify-between gap-4">
-        {/* Top-Left: Sector & Active Mission */}
-        <div className="flex flex-col gap-2">
-          <div className="pointer-events-auto max-w-sm rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-4 py-3">
-            <div className="flex items-center gap-2 text-xs text-cyan-400">
-              <Compass className="h-3.5 w-3.5 shrink-0" />
-              <span className="font-medium truncate">{currentLoc.name}</span>
-              <span className="text-slate-500">·</span>
-              <span className="text-slate-400 truncate">{currentLoc.subtitle}</span>
-            </div>
-            <div className="mt-1.5 flex items-center justify-between gap-3">
-              <span className="font-display text-sm font-semibold text-white truncate">
-                {activeMission.number}. {activeMission.title}
-              </span>
-              <span className="font-mono-tabular text-xs text-cyan-300 whitespace-nowrap">
-                {activeMission.progressText}
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs text-slate-400 line-clamp-1">
-              {activeMission.objective}
-            </p>
-          </div>
+        {/* Top-Left: Sector & Active Mission + Radar Minimap */}
+        <div className="flex items-start gap-3">
+          <WorldNavigationMap
+            playerPos={playerTransformRef.current}
+            currentLocId={state.currentLocation}
+          />
 
-          {/* Memory Domino Protocol Status Pill */}
-          <div className="pointer-events-auto flex items-center gap-3.5 rounded-xl border border-amber-500/35 bg-[#090e1a]/90 px-3.5 py-2 text-xs">
-            <div>
-              <span className="text-slate-400">Stability </span>
-              <span className="font-mono-tabular font-bold text-cyan-300">
-                {state.dominoState.archiveStability}%
-              </span>
+          <div className="flex flex-col gap-2">
+            <div className="pointer-events-auto max-w-sm rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-4 py-3">
+              <div className="flex items-center gap-2 text-xs text-cyan-400">
+                <Compass className="h-3.5 w-3.5 shrink-0" />
+                <span className="font-medium truncate">{currentLoc.name}</span>
+                <span className="text-slate-500">·</span>
+                <span className="text-slate-400 truncate">{currentLoc.subtitle}</span>
+              </div>
+              <div className="mt-1.5 flex items-center justify-between gap-3">
+                <span className="font-display text-sm font-semibold text-white truncate">
+                  {activeMission.number}. {activeMission.title}
+                </span>
+                <span className="font-mono-tabular text-xs text-cyan-300 whitespace-nowrap">
+                  {activeMission.progressText}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-slate-400 line-clamp-1">
+                {activeMission.objective}
+              </p>
             </div>
-            <span className="text-slate-700">|</span>
-            <div>
-              <span className="text-slate-400">Corruption </span>
-              <span className="font-mono-tabular font-bold text-rose-400">
-                {state.dominoState.corruptionLevel}%
-              </span>
-            </div>
-            <span className="text-slate-700">|</span>
-            <div className="flex items-center gap-1 font-mono text-[11px]">
-              <span className="text-slate-400">Resonance </span>
-              <span
-                className={`font-semibold ${
-                  resonanceStatus === 'Stable'
-                    ? 'text-emerald-400'
-                    : resonanceStatus === 'Unstable'
-                      ? 'text-amber-400'
-                      : 'text-rose-400 animate-pulse'
-                }`}
-              >
-                {resonanceStatus}
-              </span>
+
+            {/* Memory Domino Protocol Status Pill */}
+            <div className="pointer-events-auto flex items-center gap-3.5 rounded-xl border border-amber-500/35 bg-[#090e1a]/90 px-3.5 py-2 text-xs">
+              <div>
+                <span className="text-slate-400">Stability </span>
+                <span className="font-mono-tabular font-bold text-cyan-300">
+                  {state.dominoState.archiveStability}%
+                </span>
+              </div>
+              <span className="text-slate-700">|</span>
+              <div>
+                <span className="text-slate-400">Corruption </span>
+                <span className="font-mono-tabular font-bold text-rose-400">
+                  {state.dominoState.corruptionLevel}%
+                </span>
+              </div>
+              <span className="text-slate-700">|</span>
+              <div className="flex items-center gap-1 font-mono text-[11px]">
+                <span className="text-slate-400">Resonance </span>
+                <span
+                  className={`font-semibold ${
+                    resonanceStatus === 'Stable'
+                      ? 'text-emerald-400'
+                      : resonanceStatus === 'Unstable'
+                        ? 'text-amber-400'
+                        : 'text-rose-400 animate-pulse'
+                  }`}
+                >
+                  {resonanceStatus}
+                </span>
+              </div>
             </div>
           </div>
         </div>
