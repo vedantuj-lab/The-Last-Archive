@@ -27,12 +27,13 @@ const simulateKey = (code: string, pressed: boolean) => {
 };
 
 const WorldNavigationMap: React.FC<{
-  playerPos: { x: number; z: number };
+  playerPos: { x: number; z: number; yaw: number };
   currentLocId: string;
 }> = ({ playerPos, currentLocId }) => {
   // Map world coords (x: -36..36, z: -80..35) to 2D SVG canvas (120x150)
-  const mapX = ((playerPos.x + 38) / 76) * 110 + 5;
-  const mapY = ((playerPos.z + 82) / 120) * 140 + 5;
+  const mapX = Math.max(8, Math.min(112, ((playerPos.x + 38) / 76) * 110 + 5));
+  const mapY = Math.max(8, Math.min(142, ((playerPos.z + 82) / 120) * 140 + 5));
+  const rotDeg = (playerPos.yaw * 180) / Math.PI;
 
   return (
     <div className="pointer-events-auto relative hidden md:block h-36 w-32 rounded-xl border border-cyan-500/35 bg-[#090e1a]/92 p-2 shadow-xl backdrop-blur-md">
@@ -50,22 +51,19 @@ const WorldNavigationMap: React.FC<{
         <line x1="60" y1="140" x2="60" y2="75" stroke="#0e7490" strokeWidth="3" />
         <line x1="20" y1="75" x2="100" y2="75" stroke="#0e7490" strokeWidth="3" />
         <line x1="60" y1="75" x2="35" y2="40" stroke="#0e7490" strokeWidth="2" />
-        <line x1="60" y1="75" x2="60" y2="15" stroke="#0e7490" strokeWidth="3" />
+        <line x1="60" y1="15" x2="60" y2="75" stroke="#0e7490" strokeWidth="3" />
 
         {/* 5 Sector Nodes */}
-        {/* Sector 1: Forgotten Forum */}
         <rect x="48" y="125" width="24" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'forgotten_forum' ? '#22d3ee' : '#334155'} strokeWidth="1.5" />
-        {/* Sector 2: Member Gallery */}
         <rect x="10" y="65" width="22" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'member_gallery' ? '#a855f7' : '#334155'} strokeWidth="1.5" />
-        {/* Sector 3: Discussion Hall */}
         <rect x="88" y="65" width="22" height="20" rx="3" fill="#0f172a" stroke={currentLocId === 'discussion_hall' ? '#38bdf8' : '#334155'} strokeWidth="1.5" />
-        {/* Sector 4: Moderator Room */}
         <rect x="25" y="30" width="20" height="18" rx="3" fill="#0f172a" stroke={currentLocId === 'moderator_room' ? '#ef4444' : '#334155'} strokeWidth="1.5" />
-        {/* Sector 5: Final Archive */}
         <rect x="46" y="5" width="28" height="22" rx="3" fill="#0f172a" stroke={currentLocId === 'final_archive' ? '#f59e0b' : '#334155'} strokeWidth="1.5" />
 
-        {/* Real-Time Player Position Marker */}
-        <circle cx={Math.max(8, Math.min(112, mapX))} cy={Math.max(8, Math.min(142, mapY))} r="3.5" fill="#fde047" className="animate-pulse" />
+        {/* Real-Time Rotatable Player Direction Arrow Marker */}
+        <g transform={`translate(${mapX}, ${mapY}) rotate(${rotDeg})`}>
+          <polygon points="0,-6 5,6 0,3 -5,6" fill="#fde047" stroke="#f59e0b" strokeWidth="1" />
+        </g>
       </svg>
     </div>
   );
@@ -202,39 +200,12 @@ export const GameHUD: React.FC = () => {
           </div>
 
           <button
-            onClick={() => openModal({ type: 'field_guide' })}
-            title="Archivist Field Guide (Tutorial Book)"
-            className="flex items-center gap-1.5 rounded-xl border border-cyan-500/50 bg-cyan-950/60 px-3 py-2.5 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-900 whitespace-nowrap"
+            onClick={() => openModal({ type: 'command_hub' })}
+            title="Archive Command Hub"
+            className="flex items-center gap-2 rounded-xl border border-cyan-500/50 bg-cyan-950/80 px-4 py-2.5 text-xs font-bold text-cyan-300 shadow-lg hover:bg-cyan-900 whitespace-nowrap"
           >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Field Guide</span>
-          </button>
-
-          <button
-            onClick={() => openModal({ type: 'hints' })}
-            title="Archive Assistant Hints"
-            className="flex items-center gap-1.5 rounded-xl border border-amber-500/50 bg-amber-950/60 px-3 py-2.5 text-xs font-semibold text-amber-300 transition-colors hover:bg-amber-900 whitespace-nowrap"
-          >
-            <Lightbulb className="h-3.5 w-3.5" />
-            <span>Hints</span>
-          </button>
-
-          <button
-            onClick={() => openModal({ type: 'journal' })}
-            title="Relic Journal (J)"
-            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300 whitespace-nowrap"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Journal</span>
-          </button>
-
-          <button
-            onClick={() => openModal({ type: 'missions' })}
-            title="Mission Tracker (M)"
-            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300 whitespace-nowrap"
-          >
-            <ListChecks className="h-3.5 w-3.5" />
-            <span>Missions</span>
+            <Compass className="h-4 w-4 text-cyan-400" />
+            <span>COMMAND HUB</span>
           </button>
 
           <button
@@ -243,14 +214,6 @@ export const GameHUD: React.FC = () => {
             className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300 whitespace-nowrap"
           >
             <Crosshair className="h-3.5 w-3.5" />
-          </button>
-
-          <button
-            onClick={() => setScreen('map')}
-            title="Archive Map"
-            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#090e1a]/90 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300 whitespace-nowrap"
-          >
-            <MapIcon className="h-3.5 w-3.5" />
           </button>
 
           <button
@@ -406,6 +369,82 @@ export const GameHUD: React.FC = () => {
               </button>
             );
           })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const ArchiveCommandHubModal: React.FC = () => {
+  const { openModal, closeModal, setScreen } = useGame();
+
+  return (
+    <div className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-[#060911]/88 p-4 md:p-8">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-cyan-500/40 bg-[#0a101d] p-6 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2 text-cyan-400 font-bold">
+            <Compass className="h-5 w-5" />
+            <h3 className="font-display text-lg text-white">ARCHIVE COMMAND HUB</h3>
+          </div>
+          <button onClick={closeModal} className="rounded-lg p-1.5 text-slate-400 hover:text-white">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <button
+            onClick={() => openModal({ type: 'field_guide' })}
+            className="flex flex-col items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 text-center hover:border-cyan-400 hover:bg-cyan-900/40"
+          >
+            <BookOpen className="h-6 w-6 text-cyan-400 mb-2" />
+            <span className="font-bold text-xs text-white">18-CHAPTER FIELD GUIDE</span>
+            <span className="text-[10px] text-slate-400 mt-1">Tutorials & Story Lore</span>
+          </button>
+
+          <button
+            onClick={() => setScreen('map')}
+            className="flex flex-col items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 text-center hover:border-cyan-400 hover:bg-cyan-900/40"
+          >
+            <MapIcon className="h-6 w-6 text-cyan-400 mb-2" />
+            <span className="font-bold text-xs text-white">FULL WORLD MAP</span>
+            <span className="text-[10px] text-slate-400 mt-1">2D Radar Navigation</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'missions' })}
+            className="flex flex-col items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 text-center hover:border-cyan-400 hover:bg-cyan-900/40"
+          >
+            <ListChecks className="h-6 w-6 text-cyan-400 mb-2" />
+            <span className="font-bold text-xs text-white">MISSIONS & TASKS</span>
+            <span className="text-[10px] text-slate-400 mt-1">8 Campaign Objectives</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'journal' })}
+            className="flex flex-col items-center justify-center rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 text-center hover:border-amber-400 hover:bg-amber-900/40"
+          >
+            <BookOpen className="h-6 w-6 text-amber-400 mb-2" />
+            <span className="font-bold text-xs text-white">RELIC JOURNAL</span>
+            <span className="text-[10px] text-slate-400 mt-1">Domino Decision History</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'hints' })}
+            className="flex flex-col items-center justify-center rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 text-center hover:border-amber-400 hover:bg-amber-900/40"
+          >
+            <Lightbulb className="h-6 w-6 text-amber-400 mb-2" />
+            <span className="font-bold text-xs text-white">ARCHIVE ASSISTANT</span>
+            <span className="text-[10px] text-slate-400 mt-1">3-Level Context Hints</span>
+          </button>
+
+          <button
+            onClick={() => openModal({ type: 'settings' })}
+            className="flex flex-col items-center justify-center rounded-xl border border-slate-700 bg-slate-800/40 p-4 text-center hover:border-slate-500 hover:bg-slate-800"
+          >
+            <Pause className="h-6 w-6 text-slate-300 mb-2" />
+            <span className="font-bold text-xs text-white">SETTINGS & AUTH</span>
+            <span className="text-[10px] text-slate-400 mt-1">System Configuration</span>
+          </button>
         </div>
       </div>
     </div>

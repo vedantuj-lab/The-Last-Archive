@@ -9,7 +9,7 @@ import {
   MainMenuScreen,
   StudioLogoSequence,
 } from './components/MainMenu/MainMenu';
-import { GameHUD } from './components/GameHUD/GameHUD';
+import { ArchiveCommandHubModal, GameHUD } from './components/GameHUD/GameHUD';
 import {
   RelicInspectionModal,
   RelicJournalModal,
@@ -75,6 +75,7 @@ const ArchiveExperience: React.FC = () => {
           {state.screen === 'ending' && <EndingSummaryScreen />}
 
           {/* Interactive Modals */}
+          {activeModal?.type === 'command_hub' && <ArchiveCommandHubModal />}
           {activeModal?.type === 'relic' && (
             <RelicInspectionModal relicId={activeModal.relicId} />
           )}

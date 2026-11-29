@@ -50,6 +50,7 @@ export type ActiveModal =
   | { type: 'auth' }
   | { type: 'profile' }
   | { type: 'demo_sim' }
+  | { type: 'command_hub' }
   | { type: 'pause' }
   | { type: 'settings' }
   | { type: 'credits' }
