@@ -20,6 +20,11 @@ const RESTORATION_CAPTIONS = [
   'FORUM KINGDOM RESTORED — Search Empire Unlocked',
 ];
 
+const simulateKey = (code: string, pressed: boolean) => {
+  const type = pressed ? 'keydown' : 'keyup';
+  window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+};
+
 export const GameHUD: React.FC = () => {
   const {
     state,
@@ -207,12 +212,83 @@ export const GameHUD: React.FC = () => {
         ))}
       </div>
 
+      {/* Mobile Web Touch Controls Overlay */}
+      <div className="pointer-events-auto flex w-full items-end justify-between px-2 pb-2 md:hidden">
+        {/* Touch D-Pad */}
+        <div className="relative h-32 w-32 rounded-full border border-cyan-500/30 bg-[#090e1a]/85 p-2 backdrop-blur-md shadow-lg">
+          <button
+            onPointerDown={() => simulateKey('KeyW', true)}
+            onPointerUp={() => simulateKey('KeyW', false)}
+            onPointerLeave={() => simulateKey('KeyW', false)}
+            aria-label="Move Forward"
+            className="absolute top-1 left-1/2 -translate-x-1/2 rounded-lg bg-cyan-950/80 px-3 py-1 font-mono text-xs font-bold text-cyan-300 border border-cyan-500/40 active:bg-cyan-500 active:text-slate-950"
+          >
+            ▲
+          </button>
+          <button
+            onPointerDown={() => simulateKey('KeyS', true)}
+            onPointerUp={() => simulateKey('KeyS', false)}
+            onPointerLeave={() => simulateKey('KeyS', false)}
+            aria-label="Move Backward"
+            className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-lg bg-cyan-950/80 px-3 py-1 font-mono text-xs font-bold text-cyan-300 border border-cyan-500/40 active:bg-cyan-500 active:text-slate-950"
+          >
+            ▼
+          </button>
+          <button
+            onPointerDown={() => simulateKey('KeyA', true)}
+            onPointerUp={() => simulateKey('KeyA', false)}
+            onPointerLeave={() => simulateKey('KeyA', false)}
+            aria-label="Move Left"
+            className="absolute top-1/2 left-1 -translate-y-1/2 rounded-lg bg-cyan-950/80 px-2.5 py-1.5 font-mono text-xs font-bold text-cyan-300 border border-cyan-500/40 active:bg-cyan-500 active:text-slate-950"
+          >
+            ◀
+          </button>
+          <button
+            onPointerDown={() => simulateKey('KeyD', true)}
+            onPointerUp={() => simulateKey('KeyD', false)}
+            onPointerLeave={() => simulateKey('KeyD', false)}
+            aria-label="Move Right"
+            className="absolute top-1/2 right-1 -translate-y-1/2 rounded-lg bg-cyan-950/80 px-2.5 py-1.5 font-mono text-xs font-bold text-cyan-300 border border-cyan-500/40 active:bg-cyan-500 active:text-slate-950"
+          >
+            ▶
+          </button>
+        </div>
+
+        {/* Touch Action Buttons */}
+        <div className="flex items-center gap-2">
+          <button
+            onPointerDown={() => simulateKey('ShiftLeft', true)}
+            onPointerUp={() => simulateKey('ShiftLeft', false)}
+            onPointerLeave={() => simulateKey('ShiftLeft', false)}
+            className="rounded-xl border border-amber-500/40 bg-[#090e1a]/90 px-3.5 py-2.5 font-display text-xs font-bold text-amber-300 active:bg-amber-400 active:text-slate-950"
+          >
+            RUN
+          </button>
+          <button
+            onPointerDown={() => simulateKey('Space', true)}
+            onPointerUp={() => simulateKey('Space', false)}
+            onPointerLeave={() => simulateKey('Space', false)}
+            className="rounded-xl border border-cyan-500/40 bg-[#090e1a]/90 px-3.5 py-2.5 font-display text-xs font-bold text-cyan-300 active:bg-cyan-400 active:text-slate-950"
+          >
+            JUMP
+          </button>
+          {nearestInteractable && (
+            <button
+              onClick={() => triggerInteractable(nearestInteractable)}
+              className="rounded-xl border border-amber-400 bg-amber-400 px-4 py-2.5 font-display text-xs font-bold text-slate-950 shadow-lg active:bg-amber-300"
+            >
+              INTERACT (E)
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Bottom Area: Controls Tutorial + Interaction Prompt + Quick Sector Bar */}
       <div className="flex flex-col items-center gap-3">
         {nearestInteractable && (
           <button
             onClick={() => triggerInteractable(nearestInteractable)}
-            className="pointer-events-auto flex items-center gap-3 rounded-xl border border-amber-400/60 bg-[#090e1a]/95 px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02]"
+            className="pointer-events-auto hidden md:flex items-center gap-3 rounded-xl border border-amber-400/60 bg-[#090e1a]/95 px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02]"
           >
             <span className="rounded bg-amber-400 px-2 py-0.5 font-mono-tabular text-xs font-bold text-slate-950">
               E
